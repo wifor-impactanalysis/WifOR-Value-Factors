@@ -29,18 +29,18 @@ import numpy as np
 ### 01. PATHS ##################################################################
 ################################################################################
 
-wasteData = '../../02 Data and literature/02 Environmental/Waste/220509_Waste figures merged_update.xlsx' # this data already includes the calculation of the coefficient
+wasteData = 'input_data/220509_Waste figures merged_update.xlsx' # this data already includes the calculation of the coefficient
 
-OTdefinitions = '../../../../03 Data prepared for calculations/own table/Model_definitions_owntable.h5'
+OTdefinitions = 'input_data/Model_definitions_owntable.h5'
 
 # annualQuotas = str(r'../../../../05 Jahresquoten/240910_Jahresquoten.h5')
 # gdp_factors_source = str(r'../../../../02 Satellite Accounts/summarized and formatted as own table my/24-09-26_formatted_GDPFACTORS.h5')
-deflator_file = str(r'../../../../05 Jahresquoten/GDP deflator/GDP_Deflator_Weltbank_USD_VS/241001_worldbank_deflator.h5')
+deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
 
 # save paths
 todayStr = '2024-10-01'
 fileSave = todayStr + str(r'_formatted_MonWaste_my.h5')
-ExcelSaveFile = str(r'../../03 Results/' + todayStr + r'_coefficients_Waste.xlsx')
+ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_Waste.xlsx')
 
 ################################################################################
 ################################################################################

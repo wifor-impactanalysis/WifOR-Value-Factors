@@ -30,17 +30,17 @@ import numpy as np
 ### 01. PATHS ##################################################################
 ################################################################################
 
-datafile = str(r'../../02 Data and literature/02 Environmental/Land Use/230317_Landuse_update_ZK.xlsx') # this data already includes the calculation of the coefficient
+datafile = str(r'input_data/230317_Landuse_update_ZK.xlsx') # this data already includes the calculation of the coefficient
 
-OTdefinitions = str(r'../../../../03 Data prepared for calculations/own table/Model_definitions_owntable.h5')
+OTdefinitions = str(r'input_data/Model_definitions_owntable.h5')
 
-deflator_file = str(r'../../../../05 Jahresquoten/GDP deflator/GDP_Deflator_Weltbank_USD_VS/241001_worldbank_deflator.h5')
+deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
 
 
 # save paths
 todayStr = '2024-10-01'
 fileSave = todayStr + str(r'_formatted_MonLandUse_my.h5')
-ExcelSaveFile = str(r'../../03 Results/' + todayStr + r'_coefficients_LandUse.xlsx')
+ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_LandUse.xlsx')
 
 ################################################################################
 ################################################################################

@@ -33,18 +33,18 @@ import numpy as np
 
 # dataFile = str(r'../../02 Data and Literature/02 Environmental/GHG/20241022_ssc_nordhaus.h5')
 # probably this one:
-dataFile = str(r'../../02 Data and Literature/02 Environmental/GHG/SCC/20241022_scc_nordhaus.h5')
+dataFile = str(r'input_data/20241022_scc_nordhaus.h5')
 
-OTdefinitions = str(r'../../../../03 Data prepared for calculations/own table/Model_definitions_owntable.h5')
+OTdefinitions = str(r'input_data/Model_definitions_owntable.h5')
 
-deflator_file = str(r'../../../../05 Jahresquoten/GDP deflator/GDP_Deflator_Weltbank_USD_VS/241001_worldbank_deflator.h5')
+deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
 
 
 # save paths
 # todayStr = '2024-10-24'
 todayStr = '2024-11-18'
 fileSave = todayStr + str(r'_formatted_MonGHG_my.h5')
-ExcelSaveFile = str(r'../../03 Results/' + todayStr + r'_coefficients_GHG.xlsx')
+ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_GHG.xlsx')
 
 ################################################################################
 ################################################################################
