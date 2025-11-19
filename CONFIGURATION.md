@@ -2,507 +2,311 @@
 
 ## Overview
 
-This document provides comprehensive documentation for the `config.yaml` configuration file used in the WifOR Value Factors preparation system. The configuration file centralizes all paths, parameters, and settings to ensure consistent execution across different environments.
+This document provides comprehensive documentation for the `config.yaml` configuration file and the **actual implementation** found in the WifOR Value Factors preparation system. 
+
+**⚠️ CRITICAL FINDING**: The Python scripts currently **DO NOT** use the config.yaml file. They are hardcoded with direct file paths and dates.
+
+**Last Updated**: 2024-11-19  
+**Configuration Version**: 1.1 (Based on actual Python script analysis)  
+**Package Version**: wifor-value-factors v1.0.0
 
 ---
 
-## Configuration File Structure
+## Critical Implementation Reality
 
-### File Location
-- **Primary**: `config.yaml` (project root)
-- **Environment-specific**: `config.{environment}.yaml` (optional overrides)
-- **Local overrides**: `config.local.yaml` (git-ignored, for local development)
+### Python Script Analysis Summary
 
-### YAML Structure
-```yaml
-data_paths:          # File and directory paths
-parameters:          # Default calculation parameters  
-scripts:            # Script-specific settings
-logging:            # Logging configuration
+After analyzing all 8 Python scripts (007-020), the following critical facts were discovered:
+
+1. **No configuration loading**: Scripts do NOT import or use `yaml` or any configuration files
+2. **Hardcoded paths**: All file paths are hardcoded strings like `'input_data/220509_Waste...'`
+3. **Hardcoded dates**: Output dates are hardcoded as `todayStr = '2024-XX-XX'`
+4. **No YAML dependency**: Scripts only use pandas, numpy - no configuration management
+
+### Actual Script Structure
+
+Every script follows this exact pattern:
+
+```python
+################################################################################
+### 00. IMPORTS ################################################################
+import pandas as pd
+import numpy as np
+# NO yaml import, NO config loading
+
+################################################################################
+### 01. PATHS (HARDCODED) ######################################################
+dataFile = str(r'input_data/[specific_file].xlsx')
+OTdefinitions = str(r'input_data/Model_definitions_owntable.h5') 
+deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
+
+todayStr = '2024-XX-XX'  # HARDCODED DATE
+fileSave = todayStr + str(r'_formatted_Mon[Indicator]_my.h5')
+ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_[Indicator].xlsx')
+
+################################################################################
+### 02. LOAD DATA (DIRECT PATHS) ##############################################
+coeffs_data = pd.read_excel(dataFile, ...)  # Direct file reading
+OTcountries = pd.read_hdf(OTdefinitions, key='countries')
+deflator_frame = pd.read_hdf(deflator_file, key='deflator_nov23')  # Hardcoded key
+
+################################################################################
+### 03. PROCESS DATA (SCRIPT-SPECIFIC LOGIC) ##################################
+# Each script has unique processing logic
 ```
 
 ---
 
-## Data Paths Configuration
+## Current Repository Status (ACTUAL)
 
-### Section: `data_paths`
+### Technology Stack
+- **Language**: Python 3.8+ (supports 3.8-3.11)
+- **Core Dependencies**: pandas ≥1.3.0, numpy ≥1.20.0, openpyxl ≥3.0.7, tables ≥3.6.1
+- **Configuration**: **NOT USED** - scripts are hardcoded
+- **Data Formats**: Excel (.xlsx), HDF5 (.h5)
+- **License**: Apache License 2.0
 
-Controls all file and directory locations. Supports both relative and absolute paths.
-
-#### Base Directories
-```yaml
-data_paths:
-  # Base directory for all input data
-  base_data_dir: "../../02 Data and literature"
-  
-  # Directory for calculation results
-  results_dir: "../../03 Results"
+### Repository Structure (VERIFIED)
+```
+WifOR-Value-Factors/
+├── Processing Scripts/               # 8 hardcoded scripts (NO config usage)
+│   ├── 007_241001_prepare_Waste_my.py           # Date: 2024-10-01
+│   ├── 008_241001_prepare_AirPollution_my.py    # Date: 2024-10-01
+│   ├── 009_241001_prepare_WaterConsumption_my.py # Date: 2024-10-01
+│   ├── 010_241001_prepare_LandUse_my.py         # Date: 2024-10-01
+│   ├── 013_241014_prepare_WaterPol_my.py        # Date: 2024-10-14
+│   ├── 014_241016_prepare_Training_my.py        # Date: 2024-10-16
+│   ├── 015_241016_prepare_OHS_my.py             # Date: 2024-10-16
+│   └── 020_241024_prepare_GHG_my.py             # Date: 2024-11-18
+├── Utility Scripts/
+│   ├── download_assets.py            # Google Cloud Storage downloader
+│   ├── run_all_value_factors.py      # Multi-threaded executor (NO config)
+│   └── setup.py                      # Package setup
+├── Data Directories/
+│   ├── input_data/                   # 10 data files (downloaded via GCS)
+│   └── output/                       # Generated files (HDF5 + Excel)
+├── Configuration/ (UNUSED)
+│   ├── config.yaml                   # Documentation only - NOT used by scripts
+│   ├── requirements.txt              # Used for installation
+│   └── .gitignore                    # Used by Git
+└── Documentation/                    # 9 comprehensive docs
 ```
 
-**Configuration Options**:
-- **Relative paths**: Relative to the script execution directory
-- **Absolute paths**: Full filesystem paths (platform-dependent)
-- **Environment variables**: Use `${ENV_VAR}` syntax for dynamic paths
+### Script Implementation Details (VERIFIED)
 
-#### System Files
-```yaml
-data_paths:
-  # Core model structure definitions
-  definitions_file: "../../../../03 Data prepared for calculations/own table/Model_definitions_owntable.h5"
-  
-  # GDP deflator for inflation adjustments
-  deflator_file: "../../../../05 Jahresquoten/GDP deflator/GDP_Deflator_Weltbank_USD_VS/241001_worldbank_deflator.h5"
-```
+| Script | Hardcoded Date | Data Source | Processing Notes |
+|--------|---------------|-------------|------------------|
+| **007_241001_prepare_Waste_my.py** | `'2024-10-01'` | `220509_Waste figures merged_update.xlsx` | 4 indicators (no "recovered"), negative coefficients |
+| **008_241001_prepare_AirPollution_my.py** | `'2024-10-01'` | `220707_Air pollution_update.xlsx` | Multi-index sheet 'WifOR_form', negative coefficients |
+| **009_241001_prepare_WaterConsumption_my.py** | `'2024-10-01'` | `220511_Water consumption_update.xlsx` | Water scarcity impacts |
+| **010_241001_prepare_LandUse_my.py** | `'2024-10-01'` | `230317_Landuse_update_ZK.xlsx` | Land use change costs |
+| **013_241014_prepare_WaterPol_my.py** | `'2024-10-14'` | `230324_WaterPollution_Mon_Coef_Final_DC.xlsx` | Water pollutant damages |
+| **014_241016_prepare_Training_my.py** | `'2024-10-16'` | `220529_training_value_per_hour_bysector.h5` | **POSITIVE** coefficients (only benefit) |
+| **015_241016_prepare_OHS_my.py** | `'2024-10-16'` | `220616_monetization_value_per_incident_NEW.xlsx` | Occupational health incidents |
+| **020_241024_prepare_GHG_my.py** | `'2024-11-18'` | `20241022_scc_nordhaus.h5` | Social Cost of Carbon, /1000 conversion |
 
-**Usage**:
-- `definitions_file`: Contains country codes, NACE sectors, and years
-- `deflator_file`: GDP deflators for converting between price years
+### Common Hardcoded Elements (ALL SCRIPTS)
 
-**Validation Requirements**:
-- Files must exist and be readable
-- HDF5 files must contain required keys
-- File format must match expected schema
-
-#### Indicator-Specific Data Files
-```yaml
-data_paths:
-  # Environmental indicators
-  waste_data: "../../02 Data and literature/02 Environmental/Waste/220509_Waste figures merged_update.xlsx"
-  air_pollution_data: "../../02 Data and literature/02 Environmental/Air Pollution/220707_Air pollution_update.xlsx"
-  water_consumption_data: "../../02 Data and literature/02 Environmental/Water Consumption/220511_Water consumption_update.xlsx"
-  land_use_data: "../../02 Data and literature/02 Environmental/Land Use/230317_Landuse_update_ZK.xlsx"
-  water_pollution_data: "../../02 Data and literature/02 Environmental/Water Pollution/Calculation/230324_WaterPollution_Mon_Coef_Final_DC.xlsx"
-  ghg_data: "../../02 Data and Literature/02 Environmental/GHG/SCC/20241022_scc_nordhaus.h5"
-  
-  # Social indicators  
-  training_data: "../../02 Data and literature/03 Social/Training/220529_training_value_per_hour_bysector.h5"
-  ohs_data: "../../02 Data and literature/03 Social/Injury and Disease/220616_monetization_value_per_incident_NEW.xlsx"
-```
-
-**Path Resolution Order**:
-1. Absolute path (if starts with `/` or drive letter)
-2. Relative to `base_data_dir` (if specified)
-3. Relative to current working directory
-4. Environment variable substitution
+1. **Deflator Loading**: All scripts use `deflator_frame = pd.read_hdf(deflator_file, key='deflator_nov23')`
+2. **Model Definitions**: All use `'input_data/Model_definitions_owntable.h5'`
+3. **Year Ranges**: All use `years = np.linspace(2014,2030,17)` + `[2050, 2100]`
+4. **Output Structure**: All create multi-index DataFrame with (Year×Variable) × (Country×Sector)
 
 ---
 
-## Parameters Configuration
+## Configuration File Status
 
-### Section: `parameters`
+### config.yaml Purpose
 
-Default parameters used across all scripts.
+The `config.yaml` file currently serves as:
+1. **Documentation** of intended configuration structure
+2. **Future development** template when configuration loading is implemented
+3. **Reference** for understanding expected parameters
 
-#### Temporal Configuration
+### Actual vs Intended Configuration
+
 ```yaml
+# INTENDED (config.yaml) vs ACTUAL (hardcoded in scripts)
+
+# INTENDED:
+data_paths:
+  waste_data: "input_data/220509_Waste figures merged_update.xlsx"
+
+# ACTUAL (in 007_241001_prepare_Waste_my.py):
+wasteData = 'input_data/220509_Waste figures merged_update.xlsx'  # Line 32
+
+# INTENDED:
 parameters:
-  # Base year for all monetary values
   default_data_year: "2020"
-  
-  # Year range for coefficient calculation
-  year_range:
-    start: 2014              # First year of coefficients
-    end: 2030               # Last year of regular series
-    future_years: [2050, 2100]  # Additional future projections
-```
 
-**Configuration Details**:
-- `default_data_year`: Base year for price deflation
-- `start`/`end`: Continuous year range with annual coefficients
-- `future_years`: Sparse projections for long-term analysis
-
-**Validation Rules**:
-- `start` must be ≤ `end`
-- `future_years` must be > `end`
-- All years must be reasonable (e.g., 2000-2200)
-
-#### Output Settings
-```yaml
-parameters:
-  output:
-    date_prefix: true           # Add YYYY-MM-DD prefix to output files
-    excel_freeze_panes: true    # Freeze top rows/left columns in Excel
-    compression: "gzip"         # HDF5 compression algorithm
-    float_precision: "%.6g"     # Numerical precision for text output
-```
-
-**Output Options**:
-- `date_prefix`: Ensures unique filenames for different runs
-- `excel_freeze_panes`: Improves readability of large spreadsheets
-- `compression`: Reduces file size (options: gzip, lzf, szip)
-- `float_precision`: Controls rounding in human-readable outputs
-
----
-
-## Script-Specific Settings
-
-### Section: `scripts`
-
-Configuration specific to individual indicator scripts.
-
-#### Waste Management Settings
-```yaml
-scripts:
-  waste:
-    indicators:
-      - "COEFFICIENT Waste_hazardous_incinerated, in USD (WifOR)"
-      - "COEFFICIENT Waste_hazardous_landfill, in USD (WifOR)"
-      - "COEFFICIENT Waste_hazardous_recovered, in USD (WifOR)"
-      - "COEFFICIENT Waste_nonhazardous_incinerated, in USD (WifOR)"
-      - "COEFFICIENT Waste_nonhazardous_landfill, in USD (WifOR)"
-      - "COEFFICIENT Waste_nonhazardous_recovered, in USD (WifOR)"
-    unit: "USD/kg"
-    treatment_hierarchy:          # Preference order for waste treatment
-      - "Recovery"
-      - "Incineration" 
-      - "Landfill"
-```
-
-#### Training Settings
-```yaml
-scripts:
-  training:
-    positive_coefficient: true   # Training creates positive value
-    unit: "USD/h"
-    skill_categories:           # Training effectiveness by skill level
-      - "Low-skilled"
-      - "Medium-skilled"  
-      - "High-skilled"
-    productivity_multiplier: 1.2 # Expected productivity gain
-```
-
-#### Greenhouse Gas Settings
-```yaml
-scripts:
-  ghg:
-    unit_conversion: 1000       # Convert $/t CO2e to $/kg CO2e
-    data_year: "2019"          # Base year for SCC data
-    unit: "USD/kg"
-    discount_rates: [0.014, 0.025, 0.030, 0.050]  # Social discount rates
-    climate_scenarios:          # IPCC scenario compatibility
-      - "RCP2.6"
-      - "RCP4.5"
-      - "RCP8.5"
-```
-
-#### Air Pollution Settings
-```yaml
-scripts:
-  air_pollution:
-    pollutants:
-      - name: "NH3"
-        molecular_weight: 17.031    # g/mol, for unit conversions
-        health_fraction: 0.85       # Fraction of damage from health effects
-      - name: "PM2.5"
-        molecular_weight: null      # Mixed composition
-        health_fraction: 0.90
-    unit: "USD/kg"
-    dose_response_source: "WHO_2021"  # Health impact assessment source
+# ACTUAL (in multiple scripts):
+dataYear = '2020'  # Hardcoded in each script
 ```
 
 ---
 
-## Environment-Specific Configuration
+## Execution Methods (VERIFIED)
 
-### Development Environment
-```yaml
-# config.development.yaml
-data_paths:
-  base_data_dir: "./test_data"
-  results_dir: "./test_output"
-
-parameters:
-  year_range:
-    start: 2018
-    end: 2022                   # Shorter range for testing
-    future_years: [2030]
-
-logging:
-  level: "DEBUG"                # Verbose logging for development
-  console_output: true
+### Individual Script Execution (ACTUAL)
+```bash
+python 007_241001_prepare_Waste_my.py    # Uses hardcoded paths/dates
+python 020_241024_prepare_GHG_my.py      # No configuration loading
 ```
 
-### Production Environment  
-```yaml
-# config.production.yaml
-data_paths:
-  base_data_dir: "/data/wifor/input"
-  results_dir: "/data/wifor/results"
-  
-parameters:
-  output:
-    compression: "gzip"         # Maximum compression for storage
-    validate_outputs: true      # Full validation of results
-    
-logging:
-  level: "INFO"
-  file_output: "/logs/wifor/value_factors.log"
+### Multi-threaded Execution (VERIFIED)
+```bash
+# run_all_value_factors.py discovers scripts by pattern matching
+python run_all_value_factors.py
+
+# Custom settings (script has built-in argument parsing)
+python run_all_value_factors.py --max-workers 8 --timeout 1800
+
+# List discovered scripts
+python run_all_value_factors.py --list-scripts
 ```
 
-### Local Development Override
-```yaml
-# config.local.yaml (git-ignored)
-data_paths:
-  base_data_dir: "C:/Users/username/WifOR_Data"  # Windows local path
-  
-parameters:
-  year_range:
-    start: 2020
-    end: 2025                   # Local testing subset
+The `run_all_value_factors.py` script:
+- Discovers scripts by pattern: `['007_', '008_', '009_', '010_', '013_', '014_', '015_', '020_']`
+- Default max_workers: 4 (configurable via CLI)
+- Default timeout: 3600 seconds (configurable via CLI)
+- **Does NOT use config.yaml**
 
-logging:
-  level: "DEBUG"
-  console_output: true
+---
+
+## Data Management (VERIFIED)
+
+### Asset Download Process
+```bash
+# Downloads all 10 files to input_data/
+python download_assets.py
+```
+
+**Downloaded Files (VERIFIED in scripts)**:
+1. **Model_definitions_owntable.h5** - Countries/sectors (key: 'countries', 'industries')
+2. **241001_worldbank_deflator.h5** - GDP deflators (key: 'deflator_nov23')
+3. **220509_Waste figures merged_update.xlsx** - Waste data (multiple sheets)
+4. **220707_Air pollution_update.xlsx** - Air pollution (sheet: 'WifOR_form')
+5. **220511_Water consumption_update.xlsx** - Water consumption
+6. **230317_Landuse_update_ZK.xlsx** - Land use impacts
+7. **230324_WaterPollution_Mon_Coef_Final_DC.xlsx** - Water pollution
+8. **20241022_scc_nordhaus.h5** - Social Cost of Carbon (key: 'df')
+9. **220529_training_value_per_hour_bysector.h5** - Training values (key: 'value_per_hour')
+10. **220616_monetization_value_per_incident_NEW.xlsx** - OHS incidents
+
+### Output Generation (VERIFIED)
+```bash
+# Each script generates (with hardcoded dates):
+YYYY-MM-DD_formatted_Mon{Indicator}_my.h5        # Structured HDF5
+output/YYYY-MM-DD_coefficients_{Indicator}.xlsx  # Human-readable Excel
 ```
 
 ---
 
-## Logging Configuration
+## Future Configuration Implementation
 
-### Section: `logging`
+### Required Changes for Config Usage
 
-```yaml
-logging:
-  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR, CRITICAL
-  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-  
-  # File logging (optional)
-  file_output: null             # Path to log file, null = console only
-  max_file_size: "10MB"         # Rotate log files at this size
-  backup_count: 5               # Keep this many old log files
-  
-  # Console logging
-  console_output: true          # Print to console/terminal
-  color_output: true            # Colored output (if terminal supports)
-  
-  # Script-specific logging
-  script_logging:
-    waste: "DEBUG"              # Override level for specific scripts
-    training: "INFO"
-```
+To make scripts use config.yaml, the following would need to be implemented:
 
-**Logging Levels**:
-- **DEBUG**: Detailed diagnostic information
-- **INFO**: General information about script progress  
-- **WARNING**: Potential issues that don't halt execution
-- **ERROR**: Errors that prevent completion
-- **CRITICAL**: System-level failures
-
----
-
-## Configuration Loading and Validation
-
-### Loading Priority (highest to lowest)
-1. Command-line arguments (if script supports)
-2. `config.local.yaml` (local development overrides)
-3. `config.{environment}.yaml` (environment-specific)
-4. `config.yaml` (base configuration)
-5. Built-in defaults
-
-### Python Configuration Loading
+1. **Add YAML import** to each script:
 ```python
 import yaml
-import os
-from pathlib import Path
 
-def load_config(config_name='config.yaml'):
-    """Load configuration with environment overrides"""
-    
-    # Base configuration
-    config_path = Path(config_name)
-    with open(config_path, 'r') as f:
-        config = yaml.safe_load(f)
-    
-    # Environment override
-    env = os.getenv('WIFOR_ENV', 'development')
-    env_config_path = Path(f'config.{env}.yaml')
-    if env_config_path.exists():
-        with open(env_config_path, 'r') as f:
-            env_config = yaml.safe_load(f)
-        config = merge_configs(config, env_config)
-    
-    # Local override
-    local_config_path = Path('config.local.yaml')
-    if local_config_path.exists():
-        with open(local_config_path, 'r') as f:
-            local_config = yaml.safe_load(f)
-        config = merge_configs(config, local_config)
-        
-    return validate_config(config)
+# Load configuration
+with open('config.yaml', 'r') as f:
+    config = yaml.safe_load(f)
 ```
 
-### Configuration Validation
+2. **Replace hardcoded paths**:
 ```python
-def validate_config(config):
-    """Validate configuration structure and values"""
-    
-    required_sections = ['data_paths', 'parameters', 'scripts', 'logging']
-    for section in required_sections:
-        if section not in config:
-            raise ValueError(f"Missing required config section: {section}")
-    
-    # Validate file paths exist
-    for path_key, path_value in config['data_paths'].items():
-        if path_key.endswith('_file') or path_key.endswith('_data'):
-            if not Path(path_value).exists():
-                warnings.warn(f"Config path does not exist: {path_value}")
-    
-    # Validate year ranges
-    year_range = config['parameters']['year_range']
-    if year_range['start'] > year_range['end']:
-        raise ValueError("Year range start must be <= end")
-        
-    return config
+# Instead of:
+wasteData = 'input_data/220509_Waste figures merged_update.xlsx'
+
+# Use:
+wasteData = config['data_paths']['waste_data']
 ```
+
+3. **Replace hardcoded dates**:
+```python
+# Instead of:
+todayStr = '2024-10-01'
+
+# Use:
+todayStr = datetime.now().strftime('%Y-%m-%d')
+# Or from config:
+todayStr = config['parameters']['output_date']
+```
+
+### Priority Implementation Order
+1. **High Priority**: Standardize date generation across all scripts
+2. **Medium Priority**: Centralize file paths through configuration
+3. **Low Priority**: Add advanced configuration features (execution settings, quality controls)
 
 ---
 
-## Troubleshooting Configuration Issues
+## Development Recommendations
+
+### Immediate Actions Needed
+
+1. **Update Documentation**: All documentation currently claims scripts use config.yaml - this is incorrect
+2. **Add Configuration Loading**: Implement YAML loading in scripts for consistency
+3. **Standardize Dates**: Replace hardcoded dates with dynamic generation or configuration
+4. **Add Validation**: Verify file existence before processing
+
+### Development Workflow (ACTUAL)
+
+```bash
+# Current reality:
+1. python download_assets.py              # Download data
+2. # Edit hardcoded dates in scripts     # Manual date management
+3. python run_all_value_factors.py       # Execute with hardcoded paths
+4. # Check output/ directory             # Verify results
+```
+
+### Code Quality (VERIFIED)
+- Scripts follow consistent structure and naming
+- All use same deflator key ('deflator_nov23')
+- Consistent multi-index DataFrame creation
+- Proper HDF5 and Excel output generation
+
+---
+
+## Troubleshooting (ACTUAL ISSUES)
 
 ### Common Problems
 
-#### Path Issues
-**Problem**: `FileNotFoundError` when loading data
-```
-FileNotFoundError: No such file or directory: '../../data/input.xlsx'
-```
+1. **Date Mismatches**: Scripts have different hardcoded dates, causing confusion
+2. **Path Dependencies**: Scripts assume exact `input_data/` structure
+3. **No Configuration Validation**: No checks if files exist before processing
+4. **Manual Date Updates**: Dates must be manually updated in each script
 
-**Solutions**:
-1. Check current working directory: `os.getcwd()`
-2. Use absolute paths in configuration
-3. Verify relative path calculation
-4. Check file permissions
-
-**Example Fix**:
-```yaml
-# Instead of relative path that may break
-data_paths:
-  waste_data: "../../data/waste.xlsx"
-  
-# Use absolute path or environment variable
-data_paths:
-  waste_data: "${WIFOR_DATA_DIR}/waste/waste.xlsx"
-```
-
-#### YAML Syntax Errors
-**Problem**: Configuration file won't parse
-```
-yaml.scanner.ScannerError: while parsing a block mapping
-```
-
-**Common Causes**:
-- Inconsistent indentation (mix of tabs/spaces)
-- Missing quotes around special characters
-- Invalid YAML structure
-
-**Example Fix**:
-```yaml
-# Incorrect - inconsistent indentation
-data_paths:
-  base_dir: "/data"
-    sub_dir: "/input"  # Wrong indentation
-    
-# Correct
-data_paths:
-  base_dir: "/data"
-  sub_dir: "/input"
-```
-
-#### Missing Environment Variables
-**Problem**: Environment variable substitution fails
-```yaml
-data_paths:
-  base_data_dir: "${WIFOR_DATA_ROOT}/input"
-```
-
-**Solution**: Set environment variable before running
-```bash
-export WIFOR_DATA_ROOT="/path/to/data"
-python script.py
-```
-
-### Validation Commands
-
-#### Check Configuration Syntax
-```bash
-# Validate YAML syntax
-python -c "import yaml; yaml.safe_load(open('config.yaml'))"
-```
-
-#### Verify File Paths
-```python
-# Check all configured paths exist
-import yaml
-from pathlib import Path
-
-config = yaml.safe_load(open('config.yaml'))
-for key, path in config['data_paths'].items():
-    if not Path(path).exists():
-        print(f"Missing: {key} -> {path}")
-```
-
-#### Test Configuration Loading
-```python
-# Test full configuration loading
-from your_module import load_config
-
-try:
-    config = load_config()
-    print("Configuration loaded successfully")
-    print(f"Base data directory: {config['data_paths']['base_data_dir']}")
-except Exception as e:
-    print(f"Configuration error: {e}")
-```
+### File Dependencies (VERIFIED)
+- All scripts require `download_assets.py` to run first
+- All scripts depend on exact HDF5 key names (e.g., 'deflator_nov23')
+- Output directory (`output/`) must exist
 
 ---
 
-## Advanced Configuration Features
+## Version History and Maintenance
 
-### Template Variables
-Support for dynamic configuration using template variables:
+### Current Implementation Status
 
-```yaml
-data_paths:
-  base_data_dir: "${DATA_ROOT}/wifor"
-  waste_data: "${base_data_dir}/environmental/waste.xlsx"
-  
-parameters:
-  current_year: 2024
-  base_year: "${current_year}"
-  output_filename: "results_${current_year}.h5"
-```
+**Hardcoded Implementation (Current)**:
+- No configuration file usage
+- Direct path strings in all scripts
+- Manual date management
+- Pattern-based script discovery in run_all_value_factors.py
 
-### Conditional Configuration
-Environment-dependent settings:
+**Configuration Documentation (This File)**:
+- Documents intended configuration structure
+- Serves as development roadmap
+- Provides consistency targets for future implementation
 
-```yaml
-# Use different settings based on environment
-parameters:
-  year_range:
-    start: !if-env
-      production: 2014
-      development: 2020
-      default: 2018
-```
+### Contact Information
 
-### Configuration Profiles
-Pre-defined configuration sets:
-
-```yaml
-profiles:
-  quick_test:
-    parameters:
-      year_range: {start: 2020, end: 2022, future_years: []}
-    scripts:
-      waste: {indicators: ["COEFFICIENT Waste_hazardous_incinerated, in USD (WifOR)"]}
-      
-  full_calculation:
-    parameters:
-      year_range: {start: 2014, end: 2030, future_years: [2050, 2100]}
-    # ... full indicator set
-```
-
-**Usage**:
-```bash
-python script.py --profile quick_test
-```
+- **Organization**: WifOR GmbH
+- **Package**: wifor-value-factors v1.0.0
+- **License**: Apache License 2.0
+- **Repository**: WifOR-Value-Factors
+- **Implementation Status**: Scripts are hardcoded (config.yaml not used)
+- **Future Development**: Configuration loading implementation needed
