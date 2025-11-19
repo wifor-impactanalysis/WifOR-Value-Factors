@@ -1,0 +1,67 @@
+# WifOR Value Factors Configuration
+
+# Data paths configuration
+data_paths:
+  # Base directory for input data
+  base_data_dir: "../../02 Data and literature"
+  
+  # Model definitions (countries and sectors)
+  definitions_file: "../../../../03 Data prepared for calculations/own table/Model_definitions_owntable.h5"
+  
+  # GDP deflator for inflation adjustments
+  deflator_file: "../../../../05 Jahresquoten/GDP deflator/GDP_Deflator_Weltbank_USD_VS/241001_worldbank_deflator.h5"
+  
+  # Output directory
+  results_dir: "../../03 Results"
+  
+  # Specific data files by indicator
+  waste_data: "../../02 Data and literature/02 Environmental/Waste/220509_Waste figures merged_update.xlsx"
+  air_pollution_data: "../../02 Data and literature/02 Environmental/Air Pollution/220707_Air pollution_update.xlsx"
+  water_consumption_data: "../../02 Data and literature/02 Environmental/Water Consumption/220511_Water consumption_update.xlsx"
+  land_use_data: "../../02 Data and literature/02 Environmental/Land Use/230317_Landuse_update_ZK.xlsx"
+  water_pollution_data: "../../02 Data and literature/02 Environmental/Water Pollution/Calculation/230324_WaterPollution_Mon_Coef_Final_DC.xlsx"
+  training_data: "../../02 Data and literature/03 Social/Training/220529_training_value_per_hour_bysector.h5"
+  ohs_data: "../../02 Data and literature/03 Social/Injury and Disease/220616_monetization_value_per_incident_NEW.xlsx"
+  ghg_data: "../../02 Data and Literature/02 Environmental/GHG/SCC/20241022_scc_nordhaus.h5"
+
+# Default parameters
+parameters:
+  # Base year for data
+  default_data_year: "2020"
+  
+  # Year range configuration
+  year_range: 
+    start: 2014
+    end: 2030
+    future_years: [2050, 2100]
+  
+  # Output file settings
+  output:
+    date_prefix: true  # Use date prefix in output filenames
+    excel_freeze_panes: true  # Freeze panes in Excel output
+    
+# Script-specific settings
+scripts:
+  waste:
+    indicators:
+      - "COEFFICIENT Waste_hazardous_incinerated, in USD (WifOR)"
+      - "COEFFICIENT Waste_hazardous_landfill, in USD (WifOR)"
+      - "COEFFICIENT Waste_hazardous_recovered, in USD (WifOR)"
+      - "COEFFICIENT Waste_nonhazardous_incinerated, in USD (WifOR)"
+      - "COEFFICIENT Waste_nonhazardous_landfill, in USD (WifOR)"
+      - "COEFFICIENT Waste_nonhazardous_recovered, in USD (WifOR)"
+    unit: "USD/kg"
+    
+  training:
+    positive_coefficient: true  # Training is a positive value (benefit)
+    unit: "USD/h"
+    
+  ghg:
+    unit_conversion: 1000  # Convert from $/t CO2e to $/kg
+    data_year: "2019"
+    unit: "USD/kg"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
