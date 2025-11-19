@@ -65,7 +65,9 @@ Thumbs.db
 **/05\ Jahresquoten/
 data/
 results/
-output/
+
+output/*
+!output/.gitkeep
 
 # Logs
 *.log
