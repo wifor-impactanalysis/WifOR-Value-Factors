@@ -80,7 +80,11 @@ def prompt_license_acceptance() -> bool:
             response = input("Do you accept the Apache 2.0 License terms? (Y/N): ").strip().upper()
             if response in ('Y', 'YES'):
                 save_license_acceptance(True)
-                print("\nLicense accepted. You can now use the WifOR Value Factors scripts.\n")
+                print("\nLicense accepted. You can now use the WifOR Value Factors scripts.")
+                print("\nShould you encounter any issues regarding the value factors, please report")
+                print("them via our GitHub Issues page:")
+                print("https://github.com/wifor-impactanalysis/WifOR-Value-Factors/issues")
+                print("or contact us directly via email at dimitrij.euler@wifor.com.\n")
                 return True
             elif response in ('N', 'NO'):
                 print("\nLicense not accepted. You cannot use this software without accepting the license.")

@@ -191,3 +191,5 @@ This project is licensed under the Apache License 2.0 - see the `LICENSE` file f
 ## Contact
 
 For questions about this project, please contact the WifOR development team.
+
+Should you encounter any issues regarding the value factors, please report them via our GitHub Issues page: https://github.com/wifor-impactanalysis/WifOR-Value-Factors/issues or contact us directly via email at dimitrij.euler@wifor.com.
