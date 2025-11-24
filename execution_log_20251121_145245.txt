@@ -1,0 +1,58 @@
+[2025-11-21 14:52:45] INFO: ======================================================================
+[2025-11-21 14:52:45] INFO: WifOR Value Factors - Multi-threaded Execution
+[2025-11-21 14:52:45] INFO: ======================================================================
+[2025-11-21 14:52:45] INFO: Found 8 scripts to execute
+[2025-11-21 14:52:45] INFO: Using 4 worker threads
+[2025-11-21 14:52:45] INFO: Timeout per script: 3600 seconds
+[2025-11-21 14:52:45] INFO: Log file: execution_log_20251121_145245.txt
+[2025-11-21 14:52:45] INFO: ----------------------------------------------------------------------
+[2025-11-21 14:52:45] INFO:  1. 007_241001_prepare_Waste_my.py
+[2025-11-21 14:52:45] INFO:  2. 008_241001_prepare_AirPollution_my.py
+[2025-11-21 14:52:45] INFO:  3. 009_241001_prepare_WaterConsumption_my.py
+[2025-11-21 14:52:45] INFO:  4. 010_241001_prepare_LandUse_my.py
+[2025-11-21 14:52:45] INFO:  5. 013_241014_prepare_WaterPol_my.py
+[2025-11-21 14:52:45] INFO:  6. 014_241016_prepare_Training_my.py
+[2025-11-21 14:52:45] INFO:  7. 015_241016_prepare_OHS_my.py
+[2025-11-21 14:52:45] INFO:  8. 020_241024_prepare_GHG_my.py
+[2025-11-21 14:52:45] INFO: ----------------------------------------------------------------------
+[2025-11-21 14:52:45] INFO: Starting execution of 007_241001_prepare_Waste_my.py
+[2025-11-21 14:52:45] INFO: Starting execution of 008_241001_prepare_AirPollution_my.py
+[2025-11-21 14:52:45] INFO: Starting execution of 009_241001_prepare_WaterConsumption_my.py
+[2025-11-21 14:52:46] INFO: Starting execution of 010_241001_prepare_LandUse_my.py
+[2025-11-21 14:53:03] INFO: ✓ 009_241001_prepare_WaterConsumption_my.py completed successfully in 17.8s
+[2025-11-21 14:53:03] INFO: Starting execution of 013_241014_prepare_WaterPol_my.py
+[2025-11-21 14:53:55] INFO: ✓ 007_241001_prepare_Waste_my.py completed successfully in 69.5s
+[2025-11-21 14:53:55] INFO: Starting execution of 014_241016_prepare_Training_my.py
+[2025-11-21 14:54:10] INFO: ✓ 014_241016_prepare_Training_my.py completed successfully in 14.9s
+[2025-11-21 14:54:10] INFO: Starting execution of 015_241016_prepare_OHS_my.py
+[2025-11-21 14:54:19] INFO: ✓ 010_241001_prepare_LandUse_my.py completed successfully in 93.8s
+[2025-11-21 14:54:19] INFO: Starting execution of 020_241024_prepare_GHG_my.py
+[2025-11-21 14:54:32] INFO: ✓ 013_241014_prepare_WaterPol_my.py completed successfully in 88.6s
+[2025-11-21 14:54:36] INFO: ✓ 015_241016_prepare_OHS_my.py completed successfully in 26.2s
+[2025-11-21 14:55:33] INFO: ✓ 020_241024_prepare_GHG_my.py completed successfully in 73.8s
+[2025-11-21 14:55:44] INFO: ✓ 008_241001_prepare_AirPollution_my.py completed successfully in 178.5s
+[2025-11-21 14:55:44] INFO: ======================================================================
+[2025-11-21 14:55:44] INFO: EXECUTION SUMMARY
+[2025-11-21 14:55:44] INFO: ======================================================================
+[2025-11-21 14:55:44] INFO: Total scripts: 8
+[2025-11-21 14:55:44] INFO: Successful: 8
+[2025-11-21 14:55:44] INFO: Failed: 0
+[2025-11-21 14:55:44] INFO: Total execution time: 2m 58.5s
+[2025-11-21 14:55:44] INFO: 
+✓ SUCCESSFUL EXECUTIONS:
+[2025-11-21 14:55:44] INFO:   • 009_241001_prepare_WaterConsumption_my.py (17.8s)
+[2025-11-21 14:55:44] INFO:   • 007_241001_prepare_Waste_my.py (1m 9.5s)
+[2025-11-21 14:55:44] INFO:   • 014_241016_prepare_Training_my.py (14.9s)
+[2025-11-21 14:55:44] INFO:   • 010_241001_prepare_LandUse_my.py (1m 33.8s)
+[2025-11-21 14:55:44] INFO:   • 013_241014_prepare_WaterPol_my.py (1m 28.6s)
+[2025-11-21 14:55:44] INFO:   • 015_241016_prepare_OHS_my.py (26.2s)
+[2025-11-21 14:55:44] INFO:   • 020_241024_prepare_GHG_my.py (1m 13.8s)
+[2025-11-21 14:55:44] INFO:   • 008_241001_prepare_AirPollution_my.py (2m 58.5s)
+[2025-11-21 14:55:44] INFO: 
+PERFORMANCE STATISTICS:
+[2025-11-21 14:55:44] INFO:   Average execution time: 1m 10.4s
+[2025-11-21 14:55:44] INFO:   Fastest script: 14.9s
+[2025-11-21 14:55:44] INFO:   Slowest script: 2m 58.5s
+[2025-11-21 14:55:44] INFO: ======================================================================
+[2025-11-21 14:55:44] INFO: 
+🎉 All scripts executed successfully!

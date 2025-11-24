@@ -17,6 +17,29 @@ This repository contains Python scripts for calculating environmental and social
 | `015_241016_prepare_OHS_my.py` | Occupational Health & Safety | Social | Workplace injury/illness damage costs (fatal/non-fatal incidents) |
 | `020_241024_prepare_GHG_my.py` | Greenhouse Gas Emissions | Environmental | Climate change damage costs (CO2e) with multiple scenarios |
 
+## Indicator Methodology & Quality Assessment
+
+The following table outlines the indicators used, their impact type, the specific outputs calculated, and a subjective judgment of the data quality/methodology maturity.
+
+| Indicator | Impact Type | Output | Maturity Status | Methodology Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Waste Management** | Environmental | Hazardous/non-hazardous waste damage costs (incineration, landfill, recovery) | **Solid** | Draws on academic research, partly old data, and strong assumptions for geographical distribution. |
+| **Air Pollution** | Environmental | Health damage costs from PM2.5, PM10, NOx, SOx, NMVOC, NH3 | **Solid** | Officially published by UBA but strong assumption for geographical split. |
+| **Water Consumption** | Environmental | Freshwater depletion damage costs (blue water) | **Experimental** | Academic Research but high uncertainty and results which are hard to explain. Needs further adjustment. |
+| **Land Use** | Environmental | Habitat conversion and ecosystem damage costs | **Solid** | Established academic research but strong uncertainty regarding damage factors. |
+| **Water Pollution** | Environmental | Health/ecosystem damage from N, P, heavy metals (As, Cd, Hg, Cr, Pb, Ni, Cu, Zn, Sb) | **Experimental** | Academic Research but high uncertainty and results which are hard to explain. Needs further adjustment. |
+| **Training** | Social | Human capital development benefits (positive value) | **Average** | Draws on return to education research. Some open methodological questions. |
+| **Occupational Health & Safety** | Social | Workplace injury/illness damage costs (fatal/non-fatal incidents) | **Well Established** | Established method, dependent on a global VSL (Value of Statistical Life) value. |
+| **Greenhouse Gas Emissions** | Environmental | Climate change damage costs (CO2e) with multiple scenarios | **Well Established** | Extensive research available but high sensitivity with respect to underlying assumptions. |
+
+### Methodology Status Legend
+
+* **Well Established:** Extensive research and established methods available.
+* **Solid:** Officially published or academic research available; some assumptions required.
+* **Average:** Research available but open methodological questions exist.
+* **Some Confidence:** Existing research with notable gaps.
+* **Experimental:** High uncertainty; needs further adjustment and explanation.
+
 ## Features
 
 - **Comprehensive coverage**: Implements 8 core environmental and social indicators from WifOR's impact valuation framework
@@ -111,6 +134,15 @@ Each script follows a standardized 5-section workflow:
 - **Shared by all scripts**: Model definitions (`Model_definitions_owntable.h5`) and deflators (`241001_worldbank_deflator.h5`)
 - **Script-specific**: Each script processes one primary data file containing pre-calculated damage costs
 - **Sequential requirement**: `download_assets.py` must run first; afterward scripts can run independently in parallel
+
+### Data Sources
+
+Input data originates from authoritative external sources and internal calculations:
+
+- **External sources**: OECD Data Explorer (waste, water, air pollution, land use), World Bank (GDP deflators), Nordhaus DICE model (social cost of carbon)
+- **Internal calculations**: Monetization coefficients for water pollution, training benefits, and occupational health incidents following WifOR methodology
+
+For detailed source documentation and methodology references, see `DATA_DICTIONARY.md` (Data Origins section) and `250205_WifOR_ImpactValuation_Methodology.md`.
 
 ## Output
 

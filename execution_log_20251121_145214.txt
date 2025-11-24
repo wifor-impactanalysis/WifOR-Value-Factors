@@ -1,0 +1,82 @@
+[2025-11-21 14:52:14] INFO: ======================================================================
+[2025-11-21 14:52:14] INFO: WifOR Value Factors - Multi-threaded Execution
+[2025-11-21 14:52:14] INFO: ======================================================================
+[2025-11-21 14:52:15] INFO: Found 8 scripts to execute
+[2025-11-21 14:52:15] INFO: Using 4 worker threads
+[2025-11-21 14:52:15] INFO: Timeout per script: 3600 seconds
+[2025-11-21 14:52:15] INFO: Log file: execution_log_20251121_145214.txt
+[2025-11-21 14:52:15] INFO: ----------------------------------------------------------------------
+[2025-11-21 14:52:15] INFO:  1. 007_241001_prepare_Waste_my.py
+[2025-11-21 14:52:15] INFO:  2. 008_241001_prepare_AirPollution_my.py
+[2025-11-21 14:52:15] INFO:  3. 009_241001_prepare_WaterConsumption_my.py
+[2025-11-21 14:52:15] INFO:  4. 010_241001_prepare_LandUse_my.py
+[2025-11-21 14:52:15] INFO:  5. 013_241014_prepare_WaterPol_my.py
+[2025-11-21 14:52:15] INFO:  6. 014_241016_prepare_Training_my.py
+[2025-11-21 14:52:15] INFO:  7. 015_241016_prepare_OHS_my.py
+[2025-11-21 14:52:15] INFO:  8. 020_241024_prepare_GHG_my.py
+[2025-11-21 14:52:15] INFO: ----------------------------------------------------------------------
+[2025-11-21 14:52:15] INFO: Starting execution of 007_241001_prepare_Waste_my.py
+[2025-11-21 14:52:15] INFO: Starting execution of 008_241001_prepare_AirPollution_my.py
+[2025-11-21 14:52:15] INFO: Starting execution of 009_241001_prepare_WaterConsumption_my.py
+[2025-11-21 14:52:15] INFO: Starting execution of 010_241001_prepare_LandUse_my.py
+[2025-11-21 14:52:17] ERROR: ✗ 009_241001_prepare_WaterConsumption_my.py failed with return code 1
+[2025-11-21 14:52:17] INFO: Starting execution of 013_241014_prepare_WaterPol_my.py
+[2025-11-21 14:52:21] ERROR: ✗ 010_241001_prepare_LandUse_my.py failed with return code 1
+[2025-11-21 14:52:21] ERROR: ✗ 007_241001_prepare_Waste_my.py failed with return code 1
+[2025-11-21 14:52:21] INFO: Starting execution of 014_241016_prepare_Training_my.py
+[2025-11-21 14:52:21] INFO: Starting execution of 015_241016_prepare_OHS_my.py
+[2025-11-21 14:52:22] ERROR: ✗ 008_241001_prepare_AirPollution_my.py failed with return code 1
+[2025-11-21 14:52:22] INFO: Starting execution of 020_241024_prepare_GHG_my.py
+[2025-11-21 14:52:23] ERROR: ✗ 014_241016_prepare_Training_my.py failed with return code 1
+[2025-11-21 14:52:24] ERROR: ✗ 013_241014_prepare_WaterPol_my.py failed with return code 1
+[2025-11-21 14:52:24] ERROR: ✗ 015_241016_prepare_OHS_my.py failed with return code 1
+[2025-11-21 14:52:25] ERROR: ✗ 020_241024_prepare_GHG_my.py failed with return code 1
+[2025-11-21 14:52:25] INFO: ======================================================================
+[2025-11-21 14:52:25] INFO: EXECUTION SUMMARY
+[2025-11-21 14:52:25] INFO: ======================================================================
+[2025-11-21 14:52:25] INFO: Total scripts: 8
+[2025-11-21 14:52:25] INFO: Successful: 0
+[2025-11-21 14:52:25] INFO: Failed: 8
+[2025-11-21 14:52:25] INFO: Total execution time: 10.2s
+[2025-11-21 14:52:25] INFO: 
+✗ FAILED EXECUTIONS:
+[2025-11-21 14:52:25] INFO:   • 009_241001_prepare_WaterConsumption_my.py (2.4s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/009_241001_prepare_WaterConsumption_my.py", line 197, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 010_241001_prepare_LandUse_my.py (6.2s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/010_241001_prepare_LandUse_my.py", line 193, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 007_241001_prepare_Waste_my.py (6.2s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/007_241001_prepare_Waste_my.py", line 231, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 008_241001_prepare_AirPollution_my.py (7.4s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/008_241001_prepare_AirPollution_my.py", line 198, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 014_241016_prepare_Training_my.py (2.4s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/014_241016_prepare_Training_my.py", line 192, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 013_241014_prepare_WaterPol_my.py (6.7s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/013_241014_prepare_WaterPol_my.py", line 193, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 015_241016_prepare_OHS_my.py (3.0s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/015_241016_prepare_OHS_my.py", line 198, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO:   • 020_241024_prepare_GHG_my.py (2.8s)
+[2025-11-21 14:52:25] INFO:     Traceback (most recent call last):
+[2025-11-21 14:52:25] INFO:     File "/mnt/d/OneDrive - WifOR GmbH/Admin-WifOR/product_vf2/WifOR-Value-Factors/020_241024_prepare_GHG_my.py", line 214, in <module>
+[2025-11-21 14:52:25] INFO:     with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
+[2025-11-21 14:52:25] INFO: 
+PERFORMANCE STATISTICS:
+[2025-11-21 14:52:25] INFO:   Average execution time: 4.7s
+[2025-11-21 14:52:25] INFO:   Fastest script: 2.4s
+[2025-11-21 14:52:25] INFO:   Slowest script: 7.4s
+[2025-11-21 14:52:25] INFO: ======================================================================
+[2025-11-21 14:52:25] INFO: 
+⚠️  8 script(s) failed. Check log file for details: execution_log_20251121_145214.txt

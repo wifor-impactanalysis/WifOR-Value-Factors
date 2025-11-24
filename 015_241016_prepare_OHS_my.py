@@ -2,8 +2,13 @@
 #%%
 ### 00. IMPORTS ################################################################
 ################################################################################
+import os
 import pandas as pd
 import numpy as np
+from license_check import require_license_acceptance
+
+# Check license acceptance before proceeding
+require_license_acceptance()
 
 
 # Description ##################################################################
@@ -191,6 +196,9 @@ for y in deflator_years:
 ################################################################################
 coeff_final
 units
+
+# Create output directory if it doesn't exist
+os.makedirs('output', exist_ok=True)
 
 coeff_final.to_hdf(fileSave, key='coefficient')
 units.to_hdf(fileSave, key='unit')

@@ -77,6 +77,9 @@ output/*
 .env.local
 .env.*.local
 
+# License acceptance file (user-specific)
+.license_accepted
+
 # Testing
 .coverage
 .pytest_cache/
