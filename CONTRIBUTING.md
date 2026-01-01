@@ -1,5 +1,9 @@
 # Contributing to WifOR Value Factors
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 Thank you for your interest in contributing to the WifOR Value Factors project! This document provides guidelines for contributing to this repository.
 
 ## Table of Contents

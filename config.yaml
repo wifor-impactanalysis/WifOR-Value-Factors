@@ -1,146 +1,153 @@
-# WifOR Value Factors Configuration
-# Version: 1.1 (Updated 2024-11-19)
-# 
-# IMPORTANT NOTE: The Python scripts currently do NOT use this configuration file.
-# Scripts are hardcoded with direct paths. This config serves as documentation
-# and for future development when configuration loading is implemented.
+# Configuration file for WifOR Value Factor generation scripts
+# This YAML file provides an alternative to config.py for easier editing by non-Python users
 
-# Data paths configuration
-data_paths:
-  # Base directory for input data (relative to project root)
-  base_data_dir: "input_data"
-  
-  # Model definitions (countries and sectors) - now in input_data/
-  definitions_file: "input_data/Model_definitions_owntable.h5"
-  
-  # GDP deflator for inflation adjustments - now in input_data/
-  deflator_file: "input_data/241001_worldbank_deflator.h5"
-  
-  # Output directory for generated files
-  results_dir: "output"
-  
-  # Specific data files by indicator (all now in input_data/ after download_assets.py)
-  # Environmental indicators
-  waste_data: "input_data/220509_Waste figures merged_update.xlsx"
-  air_pollution_data: "input_data/220707_Air pollution_update.xlsx"
-  water_consumption_data: "input_data/220511_Water consumption_update.xlsx"
-  land_use_data: "input_data/230317_Landuse_update_ZK.xlsx"
-  water_pollution_data: "input_data/230324_WaterPollution_Mon_Coef_Final_DC.xlsx"
-  ghg_data: "input_data/20241022_scc_nordhaus.h5"
-  
-  # Social indicators
-  training_data: "input_data/220529_training_value_per_hour_bysector.h5"
-  ohs_data: "input_data/220616_monetization_value_per_incident_NEW.xlsx"
+# =============================================================================
+# Common Paths (Identical across all scripts)
+# =============================================================================
+common_paths:
+  ot_definitions: input_data/Model_definitions_owntable.h5
+  deflator_file: input_data/241001_worldbank_deflator.h5
+  output_dir: output
 
-# Default parameters
-parameters:
-  # Base year for data
-  default_data_year: "2020"
-  
-  # Year range configuration
-  year_range: 
-    start: 2014
-    end: 2030
-    future_years: [2050, 2100]
-  
-  # Output file settings
-  output:
-    date_prefix: true  # Use date prefix in output filenames
-    excel_freeze_panes: true  # Freeze panes in Excel output
-    
-# Script-specific settings (ACTUAL from Python scripts analysis)
-scripts:
-  # Environmental indicators (negative values = damage costs)
+# =============================================================================
+# Common Parameters (Identical across all scripts)
+# =============================================================================
+common_params:
+  deflator_key: deflator_nov23
+  countries_key: countries
+  industries_key: industries
+  deflator_divisor: 100
+  inflation_country: USA
+  hdf5_coeff_key: coefficient
+  hdf5_unit_key: unit
+  excel_engine: openpyxl
+  excel_mode: w
+  excel_sheet_coefficients: Coefficients
+  excel_sheet_units: Units
+  excel_freeze_coefficients: [1, 2]
+  excel_freeze_units: [1, 1]
+
+# =============================================================================
+# Time Parameters
+# =============================================================================
+time_parameters:
+  year_start: 2014
+  year_end: 2030
+  year_count: 17
+  future_years: [2050, 2100]
+
+# =============================================================================
+# Indicator-Specific Configurations
+# =============================================================================
+indicators:
   waste:
-    indicators:
-      - "COEFFICIENT Waste_hazardous_incinerated, in USD (WifOR)"
-      - "COEFFICIENT Waste_hazardous_landfill, in USD (WifOR)"
-      - "COEFFICIENT Waste_nonhazardous_incinerated, in USD (WifOR)"
-      - "COEFFICIENT Waste_nonhazardous_landfill, in USD (WifOR)"  # No "recovered" in actual code
-    unit: "USD/kg"  # Negative values in practice
-    script: "007_241001_prepare_Waste_my.py"
-    actual_date: "2024-10-01"  # Hardcoded in script
-    data_source: "220509_Waste figures merged_update.xlsx"
-    
-  air_pollution:
-    unit: "USD/kg"  # Negative values (damage costs)
-    script: "008_241001_prepare_AirPollution_my.py"
-    actual_date: "2024-10-01"  # Hardcoded in script
-    data_source: "220707_Air pollution_update.xlsx"
-    sheet_name: "WifOR_form"  # Multi-index structure in actual code
-    
-  water_consumption:
-    unit: "USD/m³"  # Negative values (damage costs)
-    script: "009_241001_prepare_WaterConsumption_my.py"
-    actual_date: "2024-10-01"  # Hardcoded in script
-    data_source: "220511_Water consumption_update.xlsx"
-    
-  land_use:
-    unit: "USD/ha"  # Negative values (damage costs)
-    script: "010_241001_prepare_LandUse_my.py"
-    actual_date: "2024-10-01"  # Hardcoded in script
-    data_source: "230317_Landuse_update_ZK.xlsx"
-    
-  water_pollution:
-    unit: "USD/kg"  # Negative values (damage costs)
-    script: "013_241014_prepare_WaterPol_my.py"
-    actual_date: "2024-10-14"  # Hardcoded in script
-    data_source: "230324_WaterPollution_Mon_Coef_Final_DC.xlsx"
-    
-  ghg:
-    unit_conversion: 1000  # Convert from $/t CO2e to $/kg (ACTUAL from code)
-    data_year: "2019"  # Hardcoded in script
-    unit: "USD/kg"  # Negative values (damage costs)
-    script: "020_241024_prepare_GHG_my.py"
-    actual_date: "2024-11-18"  # Most recent update in script
-    data_source: "20241022_scc_nordhaus.h5"
-    hdf5_key: "df"  # From actual code analysis
-    
-  # Social indicators
-  training:
-    positive_coefficient: true  # CONFIRMED: Training is positive (benefit) in actual code
-    unit: "USD/h"
-    script: "014_241016_prepare_Training_my.py"
-    actual_date: "2024-10-16"  # Hardcoded in script
-    data_source: "220529_training_value_per_hour_bysector.h5"
-    hdf5_key: "value_per_hour"  # From actual code
-    indicator_name: "COEFFICIENT TrainingHours, in USD (WifOR)"  # From actual code
-    
-  ohs:
-    unit: "USD/case"  # Negative values (damage costs)
-    script: "015_241016_prepare_OHS_my.py"
-    actual_date: "2024-10-16"  # Hardcoded in script
-    data_source: "220616_monetization_value_per_incident_NEW.xlsx"
+    script_id: "007"
+    today_str: "2024-10-01"
+    data_year: "2020"
+    coefficient_sign: -1.0  # Negative = damage/cost
+    input_file: input_data/220509_Waste figures merged_update.xlsx
+    output_suffix: MonWaste
+    excel_name: Waste
+    unit_base: USD/kg
+    unit_conversion_factor: null
+    description: Waste Management damage costs
+    last_update: "2022-05-09"
+    responsibility: XXX
 
-# Execution configuration
-execution:
-  # Multi-threading settings for run_all_value_factors.py
-  max_workers: 4
-  timeout_seconds: 1800  # 30 minutes per script
-  
-# Logging configuration
-logging:
-  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
-  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-  console_output: true
-  file_output: null  # Set to file path for logging to file
-  
-# Quality assurance settings
-quality:
-  validate_inputs: true
-  validate_outputs: true
-  check_file_integrity: true
-  backup_outputs: false
-  
-# Development settings (for local testing)
-development:
-  use_sample_data: false
-  debug_mode: false
-  profile_performance: false
-  
-# Data download settings (for download_assets.py)
-download:
-  gcs_bucket: "wifor-project-data"
-  gcs_prefix: "project-assets"
-  verify_checksums: true
-  retry_attempts: 3
+  air_pollution:
+    script_id: "008"
+    today_str: "2024-10-01"
+    data_year: "2020"
+    coefficient_sign: -1.0
+    input_file: input_data/220707_Air pollution_update.xlsx
+    output_suffix: MonAirPol
+    excel_name: AirPollution
+    unit_base: USD/kg
+    unit_conversion_factor: null
+    description: Air Pollution health damage costs
+    last_update: "2022-07-07"
+    responsibility: XXX
+
+  water_consumption:
+    script_id: "009"
+    today_str: "2024-10-01"
+    data_year: "2020"
+    coefficient_sign: -1.0
+    input_file: input_data/220511_Water consumption_update.xlsx
+    output_suffix: MonWaterCon
+    excel_name: WaterConsumption
+    unit_base: USD/m3
+    unit_conversion_factor: null
+    description: Water depletion damage costs
+    last_update: "2022-05-11"
+    responsibility: XXX
+
+  land_use:
+    script_id: "010"
+    today_str: "2024-10-01"
+    data_year: "2020"
+    coefficient_sign: -1.0
+    input_file: input_data/230317_Landuse_update_ZK.xlsx
+    output_suffix: MonLandUse
+    excel_name: LandUse
+    unit_base: USD/ha
+    unit_conversion_factor: null
+    description: Land use ecosystem damage costs
+    last_update: "2023-03-17"
+    responsibility: XXX
+
+  water_pollution:
+    script_id: "013"
+    today_str: "2024-10-14"
+    data_year: "2020"
+    coefficient_sign: -1.0
+    input_file: input_data/230324_WaterPollution_Mon_Coef_Final_DC.xlsx
+    output_suffix: MonWaterPol
+    excel_name: WaterPollution
+    unit_base: USD/kg
+    unit_conversion_factor: null
+    description: Water pollution damage costs
+    last_update: "2023-03-24"
+    responsibility: XXX
+
+  training:
+    script_id: "014"
+    today_str: "2024-10-16"
+    data_year: "2020"
+    coefficient_sign: 1.0  # Positive = benefit
+    input_file: input_data/220529_training_value_per_hour_bysector.h5
+    output_suffix: MonTrain
+    excel_name: Training
+    unit_base: USD/h
+    unit_conversion_factor: null
+    description: Human capital training benefits
+    last_update: "2022-05-29"
+    responsibility: XXX
+
+  ohs:
+    script_id: "015"
+    today_str: "2024-10-16"
+    data_year: "2020"
+    coefficient_sign: -1.0
+    input_file: input_data/220616_monetization_value_per_incident_NEW.xlsx
+    output_suffix: MonOHS
+    excel_name: OHS
+    unit_base: USD/case
+    unit_conversion_factor: null
+    description: Occupational health & safety costs
+    last_update: "2022-06-16"
+    responsibility: XXX
+
+  ghg:
+    script_id: "020"
+    today_str: "2024-11-18"
+    data_year: "2019"  # Note: Different from other indicators
+    coefficient_sign: -1.0
+    input_file: input_data/20241022_scc_nordhaus.h5
+    output_suffix: MonGHG
+    excel_name: GHG
+    unit_base: USD/kg
+    unit_conversion_factor: 1000  # Convert $/t CO2e to $/kg
+    description: Climate change damage costs (Nordhaus DICE)
+    last_update: "2024-10-22"
+    responsibility: XXX

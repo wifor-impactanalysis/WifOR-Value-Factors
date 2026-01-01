@@ -29,7 +29,7 @@ Key Terms:
 - Contributors are not liable for damages arising from use
 
 Copyright 2025 WifOR Institute
-Responsible Contributor: Dr Dimitrij Euler (dimitrij.euler@wifor.com)
+Responsible Contributor: Dr Dimitrij Euler (dimitrij.euler@greenings.org)
 
 Full license text is available in the LICENSE file.
 For more information: http://www.apache.org/licenses/LICENSE-2.0
@@ -84,7 +84,7 @@ def prompt_license_acceptance() -> bool:
                 print("\nShould you encounter any issues regarding the value factors, please report")
                 print("them via our GitHub Issues page:")
                 print("https://github.com/wifor-impactanalysis/WifOR-Value-Factors/issues")
-                print("or contact us directly via email at dimitrij.euler@wifor.com.\n")
+                print("or contact us directly via email at dimitrij.euler@greenings.org.\n")
                 return True
             elif response in ('N', 'NO'):
                 print("\nLicense not accepted. You cannot use this software without accepting the license.")

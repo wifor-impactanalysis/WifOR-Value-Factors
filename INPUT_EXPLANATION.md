@@ -1,5 +1,9 @@
 # Input Files Overview and Methodological Origins for WifOR Value Factors
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 This document provides a comprehensive overview of the input files used within the WifOR Impact Valuation framework, detailing their origins and the underlying methodologies (the "drafting" process) that produce the data.
 
 ## General Origin and Framework

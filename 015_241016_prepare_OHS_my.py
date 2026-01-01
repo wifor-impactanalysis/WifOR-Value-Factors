@@ -1,212 +1,153 @@
-################################################################################
-#%%
-### 00. IMPORTS ################################################################
-################################################################################
-import os
+"""Occupational Health & Safety Value Factor Preparation Script.
+
+This script generates monetized occupational health and safety damage coefficients
+for fatal/non-fatal injuries and illnesses across 188 countries and economic sectors.
+
+Author: Dimitrij Euler (assisted by Claude)
+Based on: WifOR Institute
+License: Apache License 2.0
+
+Indicator responsibility: XXX
+Last coefficient update: 2022-06-16
+"""
+
 import pandas as pd
-import numpy as np
-from license_check import require_license_acceptance
 
-# Check license acceptance before proceeding
-require_license_acceptance()
+from config import get_indicator_config
+from value_factor_utils import (
+    apply_deflation,
+    calculate_inflation_factors,
+    check_license,
+    create_coefficient_dataframe,
+    create_units_dataframe,
+    load_common_data,
+    populate_coefficients,
+    print_header,
+    print_summary,
+    save_results,
+    update_units_with_years,
+)
 
+# Check license acceptance
+check_license()
 
-# Description ##################################################################
-################################################################################
-# Indicator responsibility: XXX
+# =============================================================================
+# CONFIGURATION
+# =============================================================================
+INDICATOR_KEY = "ohs"
+config = get_indicator_config(INDICATOR_KEY)
 
-# Indicator and data info ######################################################
-################################################################################
-################################################################################
-################################################################################
-################################################################################
-################################################################################
-# this coefficient has not been updated (apart from bug fixes and MY structure) since 2022-06-16
-# therefore, coefficients are still calculated in the data folder in Excel
-# in the medium run, the calculation should be transferred to this python code while the (raw) data used should be stored in the data folder
+# =============================================================================
+# LOAD DATA
+# =============================================================================
+print_header(config["description"])
 
+# Load common data
+common_data = load_common_data(
+    config["common_paths"]["ot_definitions"],
+    config["common_paths"]["deflator_file"],
+    config["common_params"]["deflator_key"],
+)
 
+# Load OHS coefficient data
+data_fatality = pd.read_excel(
+    config["input_file"], sheet_name="Fatality", header=6, index_col=1
+)
+data_nonfatal = pd.read_excel(
+    config["input_file"], sheet_name="Nonfatal", header=6, index_col=1
+)
 
+# =============================================================================
+# PROCESS COEFFICIENT DATA
+# =============================================================================
+# Prepare coefficient frames
+fatal_coeff = data_fatality[["USD/Fatality"]].T
+nonfatal_coeff = data_nonfatal[["USD/Injury", "USD/Illness"]].T
 
-################################################################################
-################################################################################
-
-################################################################################
-#%%
-### 01. PATHS ##################################################################
-################################################################################
-
-dataFile = str(r'input_data/220616_monetization_value_per_incident_NEW.xlsx')
-
-OTdefinitions = str(r'input_data/Model_definitions_owntable.h5')
-
-deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
-
-
-# save paths
-todayStr = '2024-10-16'
-fileSave = todayStr + str(r'_formatted_MonOHS_my.h5')
-ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_OHS.xlsx')
-
-################################################################################
-################################################################################
-
-
-
-
-
-
-################################################################################
-#%%
-### 02. LOAD DATA ##############################################################
-################################################################################
-# coeff data
-data_fatality = pd.read_excel(dataFile, sheet_name='Fatality', header=6, index_col=1)
-data_nonfatal = pd.read_excel(dataFile, sheet_name='Nonfatal', header=6, index_col=1)
-
-# MF data
-OTcountries = pd.read_hdf(OTdefinitions, key='countries').sort_index().index
-OTsectors = pd.read_hdf(OTdefinitions, key='industries').index
-
-# deflators
-deflator_frame = pd.read_hdf(deflator_file, key='deflator_nov23')
-
-################################################################################
-################################################################################
-
-
-
-
-################################################################################
-#%%
-### 03. PROCESS DATA ###########################################################
-################################################################################
-# prepare coefficient frames
-fatal_coeff = data_fatality[['USD/Fatality']].T
-nonfatal_coeff = data_nonfatal[['USD/Injury', 'USD/Illness']].T
-
-ohs_coeff = nonfatal_coeff.rename({'USD/Injury': 'COEFFICIENT Injury_nonfatal, in USD (WifOR)', 'USD/Illness': 'COEFFICIENT Disease_Illness_nonfatal, in USD (WifOR)'}, axis=0)
-ohs_coeff.index.name = 'Variable'
-ohs_coeff.columns.name = 'GeoRegion'
-ohs_coeff.loc['COEFFICIENT Injury_fatality, in USD (WifOR)', :] = fatal_coeff.loc['USD/Fatality', :]
-ohs_coeff.loc['COEFFICIENT Disease_Illness_fatality, in USD (WifOR)', :] = fatal_coeff.loc['USD/Fatality', :]
-
-# set years
-years = np.linspace(2014,2030,17).astype(int)
-years = np.append(years, [2050, 2100]).astype(str)
-dataYear = '2020'
+ohs_coeff = nonfatal_coeff.rename(
+    {
+        "USD/Injury": "COEFFICIENT Injury_nonfatal, in USD (WifOR)",
+        "USD/Illness": "COEFFICIENT Disease_Illness_nonfatal, in USD (WifOR)",
+    },
+    axis=0,
+)
+ohs_coeff.index.name = "Variable"
+ohs_coeff.columns.name = "GeoRegion"
+ohs_coeff.loc["COEFFICIENT Injury_fatality, in USD (WifOR)", :] = fatal_coeff.loc[
+    "USD/Fatality", :
+]
+ohs_coeff.loc[
+    "COEFFICIENT Disease_Illness_fatality, in USD (WifOR)", :
+] = fatal_coeff.loc["USD/Fatality", :]
 
 indicators = ohs_coeff.index.to_list()
 
-# prepare final frame (negative coefficients!)
-coeff = pd.DataFrame(-1.,
-            index=pd.MultiIndex.from_product([years, indicators], names=['Year', 'Variable']),
-            columns=pd.MultiIndex.from_product([OTcountries, OTsectors], names=['GeoRegion', 'NACE']),
-            dtype=float)
+# Create coefficient DataFrame
+coeff = create_coefficient_dataframe(
+    config["years"],
+    indicators,
+    common_data["ot_countries"],
+    common_data["ot_sectors"],
+    initial_value=config["coefficient_sign"],
+)
 
-for year in years:
-        for indicator in indicators:
-             coeff.loc[(year, indicator), :] = coeff.loc[(year, indicator), :].mul(ohs_coeff.loc[indicator])
+# Populate coefficients
+coeff = populate_coefficients(coeff, config["years"], indicators, ohs_coeff)
 
-# create unit information
-units = pd.DataFrame(index=coeff.index.get_level_values(1).unique(),
-                     columns=years)
-units.columns.name = 'Year'
+# Create unit information
+units = create_units_dataframe(
+    indicators, config["years"], config["data_year"], config["unit_base"]
+)
 
-for year in years:
-    for indicator in indicators:
-        units.loc[indicator, year] = dataYear + 'USD/case'
+# =============================================================================
+# APPLY MULTI-YEAR DEFLATION
+# =============================================================================
+print(f"Applying deflation (base year: {config['data_year']})...")
 
-coeff
-units
+inflation_factors, deflator_years, last_deflator_year, forecast_years = (
+    calculate_inflation_factors(
+        common_data["deflator_frame"],
+        common_data["ot_countries"],
+        config["years"],
+        config["data_year"],
+        config["common_params"]["deflator_divisor"],
+    )
+)
 
-###############################################################################
-###############################################################################
+# Apply deflation with USA rate
+coeff_final = apply_deflation(
+    coeff,
+    config["years"],
+    indicators,
+    inflation_factors,
+    config["common_params"]["inflation_country"],
+)
 
+# Update units with year-specific prefixes
+update_units_with_years(
+    units, deflator_years, forecast_years, last_deflator_year, config["unit_base"]
+)
 
+# =============================================================================
+# SAVE RESULTS
+# =============================================================================
+print("Saving results...")
+save_results(
+    coeff_final,
+    units,
+    config["file_paths"]["hdf5"],
+    config["file_paths"]["excel"],
+    config["common_params"]["hdf5_coeff_key"],
+    config["common_params"]["hdf5_unit_key"],
+    config["common_params"]["excel_engine"],
+    config["common_params"]["excel_freeze_coefficients"],
+    config["common_params"]["excel_freeze_units"],
+)
 
-
-
-
-
-################################################################################
-#%%
-### 04. MULTIYEAR/DEFLATION ####################################################
-################################################################################
-# Until here, we have created value factors for only one year, i.e. 2020. To cr-
-# eate a multiyear structure with varying values over the years, the 2020 value 
-# is deflated for other years in this part of the code. For now, we don't inclu-
-# de an inflation forecast for future years but set the value constant from 2022
-# on. In a future version, this might be changed to an indicator specific multi-
-# year structure and an additional forecast.
-
-coeff
-deflator_frame
-dataYear
-years
-
-## create deflator frame
-deflator = deflator_frame.loc[OTcountries, deflator_frame.columns.isin(years)] / 100
-
-deflator_years = deflator.columns
-last_deflator_year = deflator_years[-1]
-forecast_years = list(set(years).difference(deflator_years))
-
-# create inflation factor frame with forecast = last data year
-inflation_factors = pd.DataFrame(index=OTcountries, columns=years)
-for c in OTcountries:
-    for y in deflator_years:
-        inflation_factors.loc[c, y] = deflator.loc[c, y]
-
-for y in forecast_years:
-    inflation_factors[y] = inflation_factors[last_deflator_year]
-
-# create factors relative to dataYear
-inflation_factors = inflation_factors.div(inflation_factors[dataYear], axis=0)
-
-inflation_factors.index.name = 'GeoRegion'
-inflation_factors.columns.name = 'Year'
-
-## deflate with USD rate
-coeff_final = coeff.copy()
-for year in years:
-    for indicator in indicators:
-        coeff_final.loc[(year, indicator), :] = coeff.loc[(year, indicator), :].mul(inflation_factors.loc['USA', year])
-
-# test
-coeff_final.loc[(slice(None), 'COEFFICIENT Injury_fatality, in USD (WifOR)'), :]
-
-## adjust unit information
-for y in deflator_years:
-    for z in forecast_years:
-        units[y] = y + 'USD/case'
-        units[z] = last_deflator_year + 'USD/case'
-
-
-
-################################################################################
-################################################################################
-
-
-
-
-################################################################################
-#%%
-### 05. SAVE ###################################################################
-################################################################################
-coeff_final
-units
-
-# Create output directory if it doesn't exist
-os.makedirs('output', exist_ok=True)
-
-coeff_final.to_hdf(fileSave, key='coefficient')
-units.to_hdf(fileSave, key='unit')
-
-with pd.ExcelWriter(ExcelSaveFile, engine='openpyxl', mode='w') as writer:
-    coeff_final.to_excel(writer, sheet_name='Coefficients', merge_cells=False, freeze_panes=(1,2))
-    units.to_excel(writer, sheet_name='Units', merge_cells=False, freeze_panes=(1,1))
-
-################################################################################
-################################################################################
-#%%
+print_summary(
+    config["description"],
+    len(indicators),
+    len(common_data["ot_countries"]),
+    len(common_data["ot_sectors"]),
+    len(config["years"]),
+)

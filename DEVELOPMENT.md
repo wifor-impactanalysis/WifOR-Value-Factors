@@ -1,5 +1,9 @@
 # Development Guide
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 ## Overview
 
 This document provides comprehensive guidance for developers working on the WifOR Value Factors preparation system. It covers architecture, setup procedures, development workflows, testing, and best practices.
