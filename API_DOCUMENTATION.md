@@ -1,20 +1,52 @@
 # API and Module Documentation
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 ## Overview
 
 This document provides detailed technical documentation for each script in the WifOR Value Factors preparation system. Each script implements specific environmental or social indicators from the WifOR Impact Valuation methodology to generate monetized damage cost coefficients for 188 countries across multiple economic sectors.
 
 ## Script Architecture
 
-All scripts follow a consistent structure based on the WifOR Impact Valuation Framework:
-1. **Imports and Dependencies**: Standard scientific Python stack (pandas, numpy)
-2. **Path Configuration**: Input data from Google Cloud Storage assets, output to timestamped files
-3. **Data Loading and Validation**: Excel/HDF5 source data with country/sector definitions
-4. **Damage Cost Calculation**: Apply indicator-specific WifOR valuation methodology
-5. **Country/Sector Expansion**: Generate coefficients for 188 countries and NACE sectors
-6. **Temporal Projection**: Create multi-year coefficients (2014-2030, 2050, 2100)
-7. **Inflation Adjustment**: Apply World Bank GDP deflators for temporal consistency
-8. **Output Generation**: Save both HDF5 (structured) and Excel (readable) formats
+All scripts follow a consistent refactored structure based on the WifOR Impact Valuation Framework:
+
+### Core Modules
+1. **config.py**: Centralized configuration module
+   - `COMMON_PATHS`: Shared file paths (model definitions, deflators, output directory)
+   - `COMMON_PARAMS`: Shared parameters (deflator keys, Excel formatting, etc.)
+   - `INDICATORS`: Dictionary of all 8 indicator configurations
+   - `get_indicator_config()`: Retrieve complete config for specific indicator
+   - `get_file_paths()`: Generate file paths for indicator outputs
+   - `list_indicators()`: List all available indicators
+
+2. **value_factor_utils.py**: Shared utility functions
+   - `check_license()`: Enforce Apache 2.0 license acceptance
+   - `load_common_data()`: Load shared data (model definitions, deflators)
+   - `create_coefficient_dataframe()`: Create standardized coefficient structure
+   - `create_units_dataframe()`: Create units tracking DataFrame
+   - `calculate_inflation_factors()`: Calculate multi-year inflation adjustments
+   - `apply_deflation()`: Apply inflation adjustments to coefficients
+   - `update_units_with_years()`: Update unit strings with year prefixes
+   - `populate_coefficients()`: Fill coefficient matrix from source data
+   - `save_results()`: Save to HDF5 and Excel formats
+   - `print_header()`, `print_summary()`: Formatted console output
+
+### Individual Script Structure
+Each indicator script (e.g., `007_241001_prepare_Waste_my.py`) follows 5 standardized sections:
+1. **Configuration**: Load indicator-specific config using `get_indicator_config()`
+2. **Data Loading**: Use `load_common_data()` + load indicator-specific source data
+3. **Processing**: Transform source data into coefficient matrices using utility functions
+4. **Deflation**: Apply `calculate_inflation_factors()` and `apply_deflation()`
+5. **Output**: Use `save_results()` to generate HDF5 and Excel files
+
+### Code Quality Features
+- PEP 8 compliant, Black formatted, Google Style docstrings
+- 60% code reduction vs original (avg ~100 lines vs ~245 lines per script)
+- Zero code duplication (all common logic in utilities)
+- Type hints and comprehensive error handling
+- Centralized configuration (change 1 config vs 8 scripts)
 
 ---
 
@@ -250,34 +282,130 @@ All scripts follow a consistent structure based on the WifOR Impact Valuation Fr
 
 ## Common Functions and Utilities
 
-### Data Loading
-All scripts use standardized data loading patterns:
-```python
-# Excel files
-data = pd.read_excel(file_path, sheet_name=sheet)
+### Configuration Module (`config.py`)
 
-# HDF5 files
-data = pd.read_hdf(file_path, key=key)
+```python
+from config import get_indicator_config, list_indicators
+
+# Get configuration for specific indicator
+config = get_indicator_config('air_pollution')
+# Returns: dict with all paths, parameters, years, file paths
+
+# List all available indicators
+indicators = list_indicators()
+# Returns: [(key, description, script_id), ...]
 ```
 
-### Inflation Adjustment
-Consistent deflator application:
+### Value Factor Utilities (`value_factor_utils.py`)
+
+#### Data Loading
 ```python
-deflator = pd.read_hdf(deflator_file, key='deflator')
-adjusted_values = original_values * deflator_factors
+from value_factor_utils import load_common_data, check_license
+
+# Check license acceptance
+check_license()
+
+# Load shared data (model definitions, deflators)
+common_data = load_common_data(
+    ot_definitions_path='input_data/Model_definitions_owntable.h5',
+    deflator_file_path='input_data/241001_worldbank_deflator.h5',
+    deflator_key='deflator_nov23'
+)
+# Returns: dict with 'ot_countries', 'ot_sectors', 'deflator_frame'
 ```
 
-### Output Generation
-Standard output format:
+#### Coefficient DataFrame Creation
 ```python
-# HDF5 output
-df.to_hdf(output_file, key='coefficients', mode='w')
-df.to_hdf(output_file, key='units', mode='a')
+from value_factor_utils import create_coefficient_dataframe, create_units_dataframe
 
-# Excel output
-with pd.ExcelWriter(excel_file) as writer:
-    df.to_excel(writer, sheet_name='Coefficients')
-    units.to_excel(writer, sheet_name='Units')
+# Create standardized coefficient structure
+coeff = create_coefficient_dataframe(
+    years=['2014', '2015', ..., '2100'],
+    indicators=['COEFFICIENT Waste_hazardous_incinerated'],
+    ot_countries=common_data['ot_countries'],
+    ot_sectors=common_data['ot_sectors'],
+    initial_value=-1.0  # Negative for damages, positive for benefits
+)
+
+# Create units tracking DataFrame
+units = create_units_dataframe(
+    indicators=['COEFFICIENT Waste_hazardous_incinerated'],
+    years=['2014', ..., '2100'],
+    data_year='2020',
+    unit_base='USD/kg'
+)
+```
+
+#### Inflation Adjustment
+```python
+from value_factor_utils import calculate_inflation_factors, apply_deflation
+
+# Calculate inflation factors for multi-year projection
+inflation_factors, deflator_years, last_year, forecast_years = calculate_inflation_factors(
+    deflator_frame=common_data['deflator_frame'],
+    ot_countries=common_data['ot_countries'],
+    years=config['years'],
+    data_year='2020',
+    deflator_divisor=100
+)
+
+# Apply deflation to coefficients
+coeff_final = apply_deflation(
+    coeff=coeff,
+    years=config['years'],
+    indicators=indicator_list,
+    inflation_factors=inflation_factors,
+    deflation_country='USA'
+)
+```
+
+#### Output Generation
+```python
+from value_factor_utils import save_results, update_units_with_years
+
+# Update units with year-specific prefixes
+update_units_with_years(
+    units=units,
+    deflator_years=deflator_years,
+    forecast_years=forecast_years,
+    last_deflator_year=last_year,
+    unit_base='USD/kg'
+)
+
+# Save to HDF5 and Excel formats
+save_results(
+    coeff_final=coeff_final,
+    units=units,
+    hdf5_path='2024-10-01_formatted_MonWaste_my.h5',
+    excel_path='output/2024-10-01_coefficients_Waste.xlsx',
+    hdf5_coeff_key='coefficient',
+    hdf5_unit_key='unit',
+    freeze_coeff=(1, 2),
+    freeze_units=(1, 1)
+)
+```
+
+#### Helper Functions
+```python
+from value_factor_utils import populate_coefficients, print_header, print_summary
+
+# Populate coefficients from source data
+coeff = populate_coefficients(
+    coeff=coeff,
+    years=config['years'],
+    indicators=indicator_list,
+    source_coeffs=source_data
+)
+
+# Print formatted output
+print_header('Waste Management damage costs')
+print_summary(
+    description='Waste',
+    indicator_count=len(indicators),
+    country_count=len(ot_countries),
+    sector_count=len(ot_sectors),
+    year_count=len(years)
+)
 ```
 
 ## Error Handling

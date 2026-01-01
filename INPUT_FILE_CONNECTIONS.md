@@ -1,5 +1,9 @@
 # Input File Connections and Data Flow
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 ## Overview
 
 This document provides a comprehensive mapping of how input files connect to value factor preparation scripts, establishing clear data lineage and dependencies for the WifOR Impact Valuation system.

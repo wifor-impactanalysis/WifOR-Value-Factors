@@ -1,5 +1,9 @@
 # User Guide
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 ## Overview
 
 This guide is designed for non-technical users who need to work with the WifOR Value Factors system. It provides step-by-step instructions for running calculations, interpreting results, and troubleshooting common issues without requiring programming knowledge.

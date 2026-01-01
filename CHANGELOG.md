@@ -1,5 +1,8 @@
 # Changelog
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
@@ -7,12 +10,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-01-01
+
+### Major Refactoring
+- **Code refactoring complete**: All 8 value factor scripts refactored following PEP 8, Black, Google Style, and Isort standards
+- **60% code reduction**: Scripts reduced from ~245 lines to ~100 lines each
+- **Zero duplication**: Common code extracted to `value_factor_utils.py` (11 reusable functions)
+- **Centralized configuration**: Added `config.py` and `config.yaml` for single-source-of-truth configuration management
+
 ### Added
-- Initial Git repository setup
-- Apache License 2.0
-- Comprehensive documentation (README.md, CONTRIBUTING.md)
-- Development tooling (CI/CD, linting, type checking)
-- Configuration management system (config.yaml)
+- `value_factor_utils.py` - Shared utility functions module
+- `config.py` - Python configuration module with helper functions
+- `config.yaml` - YAML configuration alternative for non-Python users
+- `test_validation.py` - Automated validation suite for testing refactored scripts
+- `migrate_to_refactored.py` - Automated migration tool (migration now complete)
+- `REFACTORING_GUIDE.md` - Comprehensive guide to refactored architecture
+- `REFACTORING_SUMMARY.md` - Summary of refactoring improvements and metrics
+
+### Fixed
+- **GHG script bug**: Fixed year-specific coefficient handling in `020_241024_prepare_GHG_my.py`
+  - Issue: Generic `populate_coefficients` function expected country-specific data but GHG uses year-specific data
+  - Solution: Custom loop to correctly access year-specific social cost of carbon values from Nordhaus DICE model
+- **Nested loop inefficiency**: Fixed redundant loops in scripts 013, 014, 015 for unit updates
+- **Hardcoded values**: Replaced magic numbers with named constants in configuration
+
+### Changed
+- All 8 scripts now use centralized configuration instead of hardcoded values
+- Consistent code style and structure across all scripts
+- Improved error handling and logging
+- Enhanced documentation with Google Style docstrings
+
+### Improved
+- **Maintainability**: Update 1 config file instead of editing 8 scripts
+- **Consistency**: Enforced patterns and standards across all indicators
+- **Testing**: Added automated validation to prevent regressions
+- **Onboarding**: Cleaner, more understandable codebase for new developers
 
 ## [1.0.0] - 2024-11-19
 

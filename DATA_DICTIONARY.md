@@ -1,5 +1,9 @@
 # Data Dictionary
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+
 ## Overview
 
 This document provides comprehensive documentation for all input and output data files used in the WifOR Value Factors preparation system. It includes file formats, column specifications, data validation requirements, and schema definitions for implementing the WifOR Impact Valuation methodology across 188 countries and economic sectors.

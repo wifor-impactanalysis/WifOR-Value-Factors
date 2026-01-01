@@ -1,63 +1,138 @@
 # Configuration Documentation
 
+**Author**: Dimitrij Euler (assisted by Claude)
+**Based on**: WifOR Institute
+**Last Updated**: 2026-01-01
+**Configuration Version**: 2.0 (Refactored with centralized config)
+**Package Version**: wifor-value-factors v2.0.0
+
 ## Overview
 
-This document provides comprehensive documentation for the `config.yaml` configuration file and the **actual implementation** found in the WifOR Value Factors preparation system. 
+This document provides comprehensive documentation for the configuration system in the WifOR Value Factors preparation scripts. The system uses **centralized configuration** via `config.py` and `config.yaml`, eliminating code duplication and enabling easy maintenance.
 
-**⚠️ CRITICAL FINDING**: The Python scripts currently **DO NOT** use the config.yaml file. They are hardcoded with direct file paths and dates.
+## Configuration Architecture
 
-**Last Updated**: 2024-11-19  
-**Configuration Version**: 1.1 (Based on actual Python script analysis)  
-**Package Version**: wifor-value-factors v1.0.0
+The refactored system provides **two configuration interfaces**:
+
+1. **`config.py`**: Python module for programmatic access (recommended for developers)
+2. **`config.yaml`**: YAML file for declarative configuration (recommended for non-Python users)
+
+Both provide identical functionality and stay synchronized.
 
 ---
 
-## Critical Implementation Reality
+## Python Configuration (`config.py`)
 
-### Python Script Analysis Summary
+### Module Structure
 
-After analyzing all 8 Python scripts (007-020), the following critical facts were discovered:
-
-1. **No configuration loading**: Scripts do NOT import or use `yaml` or any configuration files
-2. **Hardcoded paths**: All file paths are hardcoded strings like `'input_data/220509_Waste...'`
-3. **Hardcoded dates**: Output dates are hardcoded as `todayStr = '2024-XX-XX'`
-4. **No YAML dependency**: Scripts only use pandas, numpy - no configuration management
-
-### Actual Script Structure
-
-Every script follows this exact pattern:
+The `config.py` module provides centralized configuration through:
 
 ```python
-################################################################################
-### 00. IMPORTS ################################################################
+from config import get_indicator_config, list_indicators, COMMON_PATHS, COMMON_PARAMS, YEARS
+```
+
+### Configuration Components
+
+#### 1. Common Paths
+Shared file paths used by all scripts:
+
+```python
+COMMON_PATHS = {
+    "ot_definitions": "input_data/Model_definitions_owntable.h5",
+    "deflator_file": "input_data/241001_worldbank_deflator.h5",
+    "output_dir": "output",
+}
+```
+
+#### 2. Common Parameters
+Shared processing parameters:
+
+```python
+COMMON_PARAMS = {
+    "deflator_key": "deflator_nov23",
+    "countries_key": "countries",
+    "industries_key": "industries",
+    "deflator_divisor": 100,
+    "inflation_country": "USA",
+    "hdf5_coeff_key": "coefficient",
+    "hdf5_unit_key": "unit",
+    "excel_engine": "openpyxl",
+    "excel_mode": "w",
+    "excel_sheet_coefficients": "Coefficients",
+    "excel_sheet_units": "Units",
+    "excel_freeze_coefficients": (1, 2),
+    "excel_freeze_units": (1, 1),
+}
+```
+
+#### 3. Time Parameters
+Year range for all indicators:
+
+```python
+YEARS = get_years()  # Returns: ['2014', '2015', ..., '2030', '2050', '2100']
+```
+
+#### 4. Indicator Configurations
+Dictionary of all 8 indicators with specific settings:
+
+```python
+INDICATORS = {
+    "waste": {...},
+    "air_pollution": {...},
+    "water_consumption": {...},
+    "land_use": {...},
+    "water_pollution": {...},
+    "training": {...},
+    "ohs": {...},
+    "ghg": {...},
+}
+```
+
+### Refactored Script Structure
+
+All scripts now follow this clean pattern:
+
+```python
+"""Script docstring with indicator information."""
+
 import pandas as pd
-import numpy as np
-# NO yaml import, NO config loading
+from config import get_indicator_config
+from value_factor_utils import (
+    check_license,
+    load_common_data,
+    create_coefficient_dataframe,
+    # ... other utilities
+)
 
-################################################################################
-### 01. PATHS (HARDCODED) ######################################################
-dataFile = str(r'input_data/[specific_file].xlsx')
-OTdefinitions = str(r'input_data/Model_definitions_owntable.h5') 
-deflator_file = str(r'input_data/241001_worldbank_deflator.h5')
+# Check license
+check_license()
 
-todayStr = '2024-XX-XX'  # HARDCODED DATE
-fileSave = todayStr + str(r'_formatted_Mon[Indicator]_my.h5')
-ExcelSaveFile = str(r'output/' + todayStr + r'_coefficients_[Indicator].xlsx')
+# Load configuration
+INDICATOR_KEY = "waste"  # or "air_pollution", etc.
+config = get_indicator_config(INDICATOR_KEY)
 
-################################################################################
-### 02. LOAD DATA (DIRECT PATHS) ##############################################
-coeffs_data = pd.read_excel(dataFile, ...)  # Direct file reading
-OTcountries = pd.read_hdf(OTdefinitions, key='countries')
-deflator_frame = pd.read_hdf(deflator_file, key='deflator_nov23')  # Hardcoded key
+# Load common data
+common_data = load_common_data(
+    config["common_paths"]["ot_definitions"],
+    config["common_paths"]["deflator_file"],
+    config["common_params"]["deflator_key"],
+)
 
-################################################################################
-### 03. PROCESS DATA (SCRIPT-SPECIFIC LOGIC) ##################################
-# Each script has unique processing logic
+# Load indicator-specific data
+data = pd.read_excel(config["input_file"], ...)
+
+# Process using utility functions
+# ...
+
+# Save results
+save_results(coeff_final, units,
+             config["file_paths"]["hdf5"],
+             config["file_paths"]["excel"])
 ```
 
 ---
 
-## Current Repository Status (ACTUAL)
+## Current Repository Status
 
 ### Technology Stack
 - **Language**: Python 3.8+ (supports 3.8-3.11)
