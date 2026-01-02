@@ -10,6 +10,66 @@ This document provides comprehensive documentation for all input and output data
 
 ---
 
+## Interpreting Damage or Value to Society
+
+### What the Output Values Mean
+
+**Critical Understanding:** All monetary values in the output files represent **damage or value to society as a whole**, NOT legal liability, regulatory fines, or company financial costs.
+
+#### Value Interpretation Guide
+
+| Output Value | Societal Interpretation | Common Misinterpretation (Incorrect) |
+|-------------|------------------------|-------------------------------------|
+| **-$200 per ton CO2e** | Society bears $200 in climate damages (global crop losses, floods, health impacts) | Company pays $200 carbon tax per ton |
+| **-$5,000 per ton PM2.5** | Society incurs $5,000 in health costs (mortality, morbidity, productivity) | Company fined $5,000 for air pollution |
+| **-$2 per m³ water** | Society loses $2 in water scarcity damages (agriculture, ecosystems) | Company's water bill is $2 per m³ |
+| **+$25 per training hour** | Society gains $25 in value (skilled workforce, innovation, GDP growth) | Company's training ROI is $25/hour |
+
+#### Why Societal Values Are Larger
+
+Societal damage/value is typically **10-100× larger** than legal/financial costs because:
+
+1. **Comprehensive Scope**: Includes all affected people, not just successful lawsuits
+2. **Non-Market Values**: Captures ecosystem services, public health, climate (no "owner" to sue)
+3. **Future Generations**: Long-term impacts beyond current legal frameworks
+4. **Global Reach**: Includes international impacts (e.g., GHG damages worldwide)
+
+#### Appropriate Use Cases
+
+**✓ Use these values for:**
+- Impact materiality assessment (CSRD/ESRS inside-out perspective)
+- ESG reporting and stakeholder communication
+- Strategic decision-making (identifying high-impact activities)
+- Investment analysis (portfolio impact assessment)
+- Sustainability target-setting
+
+**✗ Do NOT use these values for:**
+- Financial accounting provisions for lawsuits
+- Estimating regulatory fines or penalties
+- Calculating insurance reserves
+- Legal liability risk assessment
+- Tax planning
+
+#### Example: Factory Emitting 1,000 tons PM2.5 Annually
+
+**Societal Damage (from this data):**
+```
+1,000 tons × $5,000/ton = $5,000,000 in health damages to society
+```
+This represents total societal burden: premature deaths, hospital visits, asthma cases, lost workdays across the affected population.
+
+**Company Financial/Legal Costs (NOT from this data):**
+```
+- Regulatory fine: $50,000
+- Lawsuit settlements: $200,000
+- Compliance costs (pollution controls): $500,000
+- Total company cost: $750,000 (15% of societal damage)
+```
+
+The 85% gap represents externalities society bears but the company doesn't pay for—which is precisely what impact valuation reveals.
+
+---
+
 ## Data Origins and Sources
 
 This section documents the origins of input data files. For raw data, it lists the external source. For generated files, it points to the relevant section in the `250205_WifOR_ImpactValuation_Methodology.md` document that describes the valuation method.

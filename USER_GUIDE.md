@@ -22,6 +22,44 @@ The WifOR Value Factors system calculates monetary values for environmental and 
 - **Coefficients**: Dollar values per unit of impact (e.g., $0.50 per kg of CO2)
 - **Inflation Adjustment**: Values are updated to reflect current dollars
 
+### What Do These Dollar Values Represent?
+
+**Important:** The dollar values you calculate represent **damage or value to society as a whole**, not costs to your company or legal liabilities.
+
+#### Think of it This Way:
+
+**When you see "$200 per ton of CO2":**
+- ✅ This is the total harm to society from climate change (crop losses, flood damages, health impacts worldwide)
+- ❌ This is NOT what your company pays in carbon taxes or fines
+- ❌ This is NOT what you might owe in a lawsuit
+
+**When you see "$5,000 per ton of PM2.5 (air pollution)":**
+- ✅ This is society's total health burden (hospital visits, asthma cases, premature deaths in the affected region)
+- ❌ This is NOT the fine your company pays for air quality violations
+- ❌ This is NOT damages paid to specific neighbors who sue
+
+**When you see "+$25 per hour of training" (positive value):**
+- ✅ This is the value to society from a more skilled workforce (innovation, productivity, economic growth)
+- ❌ This is NOT your training budget cost
+- ❌ This is NOT your company's return on investment
+
+#### Why Use Societal Values?
+
+These values help you:
+1. **Understand Your True Impact**: See the full picture of how your operations affect people and planet
+2. **Make Better Decisions**: Prioritize improvements that reduce the most harm to society
+3. **Report Transparently**: Communicate your impact materiality under CSRD/ESRS standards
+4. **Invest Responsibly**: Guide investment decisions toward lower-impact activities
+
+#### What These Values Are NOT Used For:
+
+- ❌ Calculating legal liability reserves
+- ❌ Estimating lawsuit damages
+- ❌ Determining regulatory fines or penalties
+- ❌ Financial accounting provisions
+
+**Bottom Line:** You're calculating the cost/benefit to society, which helps with strategic planning and impact reporting—not financial risk management or legal compliance budgeting.
+
 ### What You'll Need
 
 Before starting, ensure you have:
