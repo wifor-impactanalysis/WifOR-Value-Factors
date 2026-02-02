@@ -1,0 +1,246 @@
+# =============================================================================
+# Data Generator Configuration
+# =============================================================================
+# Configuration for XLS replacement scripts that fetch data from original sources
+# Organization: Transition Valuation Project under Greenings custodianship
+# Version: 1.0
+# Last Updated: 2026-02-02
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# API Endpoints and Data Sources
+# -----------------------------------------------------------------------------
+
+world_bank:
+  base_url: "https://api.worldbank.org/v2"
+  format: "json"
+  per_page: 1000
+  indicators:
+    gdp_per_capita_ppp: "NY.GDP.PCAP.PP.CD"      # GDP per capita, PPP (current international $)
+    gdp_per_capita_current: "NY.GDP.PCAP.CD"     # GDP per capita (current US$)
+    ppp_conversion: "PA.NUS.PPP"                  # PPP conversion factor
+    population: "SP.POP.TOTL"                     # Total population
+    life_expectancy: "SP.DYN.LE00.IN"            # Life expectancy at birth
+    gdp_deflator: "NY.GDP.DEFL.ZS"               # GDP deflator (base year varies)
+
+eurostat:
+  base_url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1"
+  format: "JSON"
+  datasets:
+    accidents_nace: "hsw_n2_01"                   # Accidents at work by NACE Rev.2
+    accidents_severity: "hsw_n2_02"              # Accidents by severity
+    fatal_accidents: "hsw_n2_03"                 # Fatal accidents at work
+
+who:
+  base_url: "https://ghoapi.azureedge.net/api"
+  indicators:
+    life_expectancy: "WHOSIS_000001"             # Life expectancy at birth (years)
+    healthy_life_expectancy: "WHOSIS_000002"     # Healthy life expectancy (HALE)
+
+gbd_ihme:
+  base_url: "https://ghdx.healthdata.org/gbd-results-tool"
+  note: "Global Burden of Disease - may require manual download"
+  datasets:
+    disability_weights: "IHME_GBD_2019_DISABILITY_WEIGHTS"
+    dalys: "IHME_GBD_2019_DALYS"
+
+uba_probas:
+  base_url: "https://probas.umweltbundesamt.de"
+  note: "German Federal Environment Agency - may require manual download"
+  methodology_reference: "Methodenkonvention 3.1 (2020)"
+
+ipcc:
+  emission_factors_db: "https://www.ipcc-nggip.iges.or.jp/EFDB/"
+  note: "IPCC Emission Factor Database"
+
+exiobase:
+  base_url: "https://exiobase.eu"
+  note: "Multi-regional environmentally extended input-output database"
+  registration_required: true
+
+wulca:
+  aware_factors: "https://wulca-waterlca.org/aware/download"
+  note: "AWARE factors for water scarcity - manual download"
+
+# -----------------------------------------------------------------------------
+# Value Transfer Parameters
+# -----------------------------------------------------------------------------
+
+value_transfer:
+  # Income elasticity parameters by indicator type
+  income_elasticity:
+    vsl_mortality: 1.0              # Viscusi & Aldy (2003) for mortality risks
+    vsl_morbidity: 0.7              # Lower elasticity for morbidity
+    water_wtp: 0.85                 # OECD meta-analysis for water WTP
+    ecosystem_services: 1.0         # Unit elasticity assumption
+
+  # Reference country for value transfer
+  base_country: "DEU"               # Germany (UBA methodology source)
+  base_country_name: "Germany"
+
+  # Reference year for all values
+  base_year: 2020
+
+  # Currency
+  base_currency: "USD"
+  base_currency_year: 2020
+
+# -----------------------------------------------------------------------------
+# Global Parameters
+# -----------------------------------------------------------------------------
+
+global_parameters:
+  # Value of Statistical Life Year (VSLY)
+  vsly_global: 200000               # USD 2020, from WifOR methodology
+
+  # Social Discount Rate
+  social_discount_rate: 0.015       # 1.5% as per WifOR methodology
+
+  # Country coverage
+  n_countries: 188                  # TVP standard country list
+
+  # Year projections
+  projection_years:
+    - 2014
+    - 2015
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2020
+    - 2021
+    - 2022
+    - 2023
+    - 2024
+    - 2025
+    - 2026
+    - 2027
+    - 2028
+    - 2029
+    - 2030
+    - 2050
+    - 2100
+
+# -----------------------------------------------------------------------------
+# UBA Air Pollution Base Costs (EUR 2020, Germany)
+# Source: UBA Methodenkonvention 3.1
+# -----------------------------------------------------------------------------
+
+uba_air_pollution:
+  # Damage costs per ton of pollutant (EUR 2020)
+  damage_costs:
+    PM2.5:
+      health: 56800
+      biodiversity: 0
+      crop: 0
+      material: 0
+    PM10:
+      health: 16200
+      biodiversity: 0
+      crop: 0
+      material: 0
+    NOx:
+      health: 15400
+      biodiversity: 2500
+      crop: 600
+      material: 300
+    SOx:
+      health: 13900
+      biodiversity: 2200
+      crop: 200
+      material: 500
+    NMVOC:
+      health: 1600
+      biodiversity: 1100
+      crop: 700
+      material: 0
+    NH3:
+      health: 26800
+      biodiversity: 8900
+      crop: 0
+      material: 0
+
+  pollutants:
+    - PM2.5
+    - PM10
+    - NOx
+    - SOx
+    - NMVOC
+    - NH3
+
+  damage_categories:
+    - health
+    - biodiversity
+    - crop
+    - material
+
+# -----------------------------------------------------------------------------
+# OHS Parameters
+# -----------------------------------------------------------------------------
+
+ohs_parameters:
+  # Incident categories and disability weights
+  incident_categories:
+    fatal:
+      disability_weight: 1.0
+      description: "Fatal accidents"
+    permanent_disability:
+      disability_weight: 0.6
+      description: "Accidents causing permanent disability"
+    temporary_disability_severe:
+      disability_weight: 0.3
+      description: "Severe temporary disability (>6 months)"
+    temporary_disability_mild:
+      disability_weight: 0.1
+      description: "Mild temporary disability (<6 months)"
+
+  # Average duration assumptions (years)
+  duration_assumptions:
+    permanent_disability: 20
+    temporary_disability_severe: 0.75
+    temporary_disability_mild: 0.08
+
+# -----------------------------------------------------------------------------
+# Output Settings
+# -----------------------------------------------------------------------------
+
+output:
+  formats:
+    - h5
+    - xlsx
+  directory: "generated"
+  naming_convention: "YYYYMMDD_{indicator}_damage_costs"
+
+  # Metadata to include in outputs
+  metadata_fields:
+    - generated_date
+    - source_methodology
+    - value_transfer_method
+    - base_country
+    - base_year
+    - n_countries
+    - script_version
+
+# -----------------------------------------------------------------------------
+# Cache Settings
+# -----------------------------------------------------------------------------
+
+cache:
+  enabled: true
+  directory: "sources"
+  max_age_days: 30
+
+  # Files to cache
+  cache_sources:
+    - world_bank
+    - eurostat
+    - who
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "data_generator.log"

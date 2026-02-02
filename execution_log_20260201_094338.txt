@@ -1,0 +1,82 @@
+[2026-02-01 09:43:38] INFO: ======================================================================
+[2026-02-01 09:43:38] INFO: WifOR Value Factors - Multi-threaded Execution
+[2026-02-01 09:43:38] INFO: ======================================================================
+[2026-02-01 09:43:38] INFO: Found 8 scripts to execute
+[2026-02-01 09:43:38] INFO: Using 4 worker threads
+[2026-02-01 09:43:38] INFO: Timeout per script: 3600 seconds
+[2026-02-01 09:43:38] INFO: Log file: execution_log_20260201_094338.txt
+[2026-02-01 09:43:38] INFO: ----------------------------------------------------------------------
+[2026-02-01 09:43:38] INFO:  1. 007_241001_prepare_Waste_my.py
+[2026-02-01 09:43:38] INFO:  2. 008_241001_prepare_AirPollution_my.py
+[2026-02-01 09:43:38] INFO:  3. 009_241001_prepare_WaterConsumption_my.py
+[2026-02-01 09:43:38] INFO:  4. 010_241001_prepare_LandUse_my.py
+[2026-02-01 09:43:38] INFO:  5. 013_241014_prepare_WaterPol_my.py
+[2026-02-01 09:43:38] INFO:  6. 014_241016_prepare_Training_my.py
+[2026-02-01 09:43:38] INFO:  7. 015_241016_prepare_OHS_my.py
+[2026-02-01 09:43:38] INFO:  8. 020_241024_prepare_GHG_my.py
+[2026-02-01 09:43:38] INFO: ----------------------------------------------------------------------
+[2026-02-01 09:43:38] INFO: Starting execution of 007_241001_prepare_Waste_my.py
+[2026-02-01 09:43:38] INFO: Starting execution of 008_241001_prepare_AirPollution_my.py
+[2026-02-01 09:43:38] INFO: Starting execution of 009_241001_prepare_WaterConsumption_my.py
+[2026-02-01 09:43:38] INFO: Starting execution of 010_241001_prepare_LandUse_my.py
+[2026-02-01 09:43:39] ERROR: ✗ 008_241001_prepare_AirPollution_my.py failed with return code 1
+[2026-02-01 09:43:39] INFO: Starting execution of 013_241014_prepare_WaterPol_my.py
+[2026-02-01 09:43:39] ERROR: ✗ 010_241001_prepare_LandUse_my.py failed with return code 1
+[2026-02-01 09:43:39] INFO: Starting execution of 014_241016_prepare_Training_my.py
+[2026-02-01 09:43:39] ERROR: ✗ 007_241001_prepare_Waste_my.py failed with return code 1
+[2026-02-01 09:43:39] INFO: Starting execution of 015_241016_prepare_OHS_my.py
+[2026-02-01 09:43:40] ERROR: ✗ 009_241001_prepare_WaterConsumption_my.py failed with return code 1
+[2026-02-01 09:43:40] INFO: Starting execution of 020_241024_prepare_GHG_my.py
+[2026-02-01 09:43:41] ERROR: ✗ 013_241014_prepare_WaterPol_my.py failed with return code 1
+[2026-02-01 09:43:41] ERROR: ✗ 015_241016_prepare_OHS_my.py failed with return code 1
+[2026-02-01 09:43:41] ERROR: ✗ 020_241024_prepare_GHG_my.py failed with return code 1
+[2026-02-01 09:43:41] ERROR: ✗ 014_241016_prepare_Training_my.py failed with return code 1
+[2026-02-01 09:43:41] INFO: ======================================================================
+[2026-02-01 09:43:41] INFO: EXECUTION SUMMARY
+[2026-02-01 09:43:41] INFO: ======================================================================
+[2026-02-01 09:43:41] INFO: Total scripts: 8
+[2026-02-01 09:43:41] INFO: Successful: 0
+[2026-02-01 09:43:41] INFO: Failed: 8
+[2026-02-01 09:43:41] INFO: Total execution time: 2.9s
+[2026-02-01 09:43:41] INFO: 
+✗ FAILED EXECUTIONS:
+[2026-02-01 09:43:41] INFO:   • 008_241001_prepare_AirPollution_my.py (1.5s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/008_241001_prepare_AirPollution_my.py", line 47, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 010_241001_prepare_LandUse_my.py (1.6s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/010_241001_prepare_LandUse_my.py", line 46, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 007_241001_prepare_Waste_my.py (1.6s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/007_241001_prepare_Waste_my.py", line 47, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 009_241001_prepare_WaterConsumption_my.py (1.7s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/009_241001_prepare_WaterConsumption_my.py", line 46, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 013_241014_prepare_WaterPol_my.py (1.2s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/013_241014_prepare_WaterPol_my.py", line 46, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 015_241016_prepare_OHS_my.py (1.2s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/015_241016_prepare_OHS_my.py", line 46, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 020_241024_prepare_GHG_my.py (1.1s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/020_241024_prepare_GHG_my.py", line 49, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO:   • 014_241016_prepare_Training_my.py (1.3s)
+[2026-02-01 09:43:41] INFO:     Traceback (most recent call last):
+[2026-02-01 09:43:41] INFO:     File "/home/deuler/tvp2_updated/transitionvaluation/value-factors/014_241016_prepare_Training_my.py", line 48, in <module>
+[2026-02-01 09:43:41] INFO:     common_data = load_common_data(
+[2026-02-01 09:43:41] INFO: 
+PERFORMANCE STATISTICS:
+[2026-02-01 09:43:41] INFO:   Average execution time: 1.4s
+[2026-02-01 09:43:41] INFO:   Fastest script: 1.1s
+[2026-02-01 09:43:41] INFO:   Slowest script: 1.7s
+[2026-02-01 09:43:41] INFO: ======================================================================
+[2026-02-01 09:43:41] INFO: 
+⚠️  8 script(s) failed. Check log file for details: execution_log_20260201_094338.txt
